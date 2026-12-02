@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Take a Cascade change from start to merged, test first. Use for every code, docs, or instruction change in this repository, from the first fetch to the app open in the browser.
+description: Take a Deckseed change from start to merged, test first. Use for every code, docs, or instruction change in this repository, from the first fetch to the app open in the browser.
 ---
 
 # Ship a change

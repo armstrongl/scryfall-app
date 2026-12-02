@@ -5,7 +5,7 @@ import { writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 
 const hex = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
-const BG = hex("#1f2328"), BACK = hex("#59636e"), MIDDLE = hex("#afb8c1"), FRONT = hex("#ffffff"), DOT = hex("#0969da");
+const BG = hex("#1f2328"), BACK = hex("#59636e"), FRONT = hex("#ffffff"), SPROUT = hex("#0969da");
 
 function inRoundRect(x, y, rx, ry, w, h, r) {
   if (x < rx || y < ry || x > rx + w || y > ry + h) return false;
@@ -26,12 +26,20 @@ function sample(x, y, maskable) {
   return art(x, y) ?? BG;
 }
 
-/** Three cards cascading down to the right, with a blue dot on the front card. */
+/** True when (x, y) is inside an ellipse turned by deg degrees, as SVG's rotate() turns it. */
+function inEllipse(x, y, cx, cy, rx, ry, deg) {
+  const t = (deg * Math.PI) / 180, dx = x - cx, dy = y - cy;
+  const u = dx * Math.cos(t) + dy * Math.sin(t), v = -dx * Math.sin(t) + dy * Math.cos(t);
+  return (u / rx) ** 2 + (v / ry) ** 2 <= 1;
+}
+
+/** A card in front of a deck, with a blue sprout on the front card. */
 function art(x, y) {
-  if ((x - 37) ** 2 + (y - 39) ** 2 <= 25) return DOT;
-  if (inRoundRect(x, y, 25, 22, 24, 34, 3)) return FRONT;
-  if (inRoundRect(x, y, 18, 15, 24, 34, 3)) return MIDDLE;
-  if (inRoundRect(x, y, 11, 8, 24, 34, 3)) return BACK;
+  if (inEllipse(x, y, 33.5, 27, 6.5, 3.2, -35)) return SPROUT;
+  if (inEllipse(x, y, 22.5, 31, 6, 3, 35)) return SPROUT;
+  if (inRoundRect(x, y, 26.75, 30, 2.5, 16, 1.25)) return SPROUT;
+  if (inRoundRect(x, y, 14, 16, 28, 40, 3)) return FRONT;
+  if (inRoundRect(x, y, 22, 8, 28, 40, 3)) return BACK;
   return null;
 }
 

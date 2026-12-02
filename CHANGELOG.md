@@ -1,6 +1,6 @@
 # Changelog
 
-The notable changes to Cascade, newest first. The app on [GitHub Pages](https://armstrongl.github.io/scryfall-app/) updates each time a change reaches `main`, so entries go by date, not by version number. Each entry links to its pull request, or to its commit for the early changes that went straight to `main`.
+The notable changes to Deckseed, newest first. The app on [GitHub Pages](https://armstrongl.github.io/scryfall-app/) updates each time a change reaches `main`, so entries go by date, not by version number. Each entry links to its pull request, or to its commit for the early changes that went straight to `main`.
 
 Sections:
 

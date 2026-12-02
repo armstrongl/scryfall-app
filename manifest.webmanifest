@@ -1,6 +1,6 @@
 {
-  "name": "Cascade",
-  "short_name": "Cascade",
+  "name": "Deckseed",
+  "short_name": "Deckseed",
   "description": "Discover Magic: The Gathering cards, see how they work together, and build Standard and Brawl decks for MTG Arena.",
   "start_url": "./",
   "scope": "./",

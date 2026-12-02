@@ -42,9 +42,9 @@ test("JavaScript copy finds text nested in template literals", () => {
 });
 
 test("HTML copy: text, alt, aria-label, and the meta description", () => {
-  const html = `<head><title>Cascade</title><meta name="description" content="Discover cards."></head>
+  const html = `<head><title>Deckseed</title><meta name="description" content="Discover cards."></head>
     <body><a class="skip" href="#main">Skip to content</a><nav aria-label="Views"></nav><script>x</script></body>`;
-  assert.deepEqual(texts(extractHtmlCopy(html)), ["Cascade", "Discover cards.", "Skip to content", "Views"]);
+  assert.deepEqual(texts(extractHtmlCopy(html)), ["Deckseed", "Discover cards.", "Skip to content", "Views"]);
 });
 
 test("the copy index is up to date", () => {

@@ -1,6 +1,6 @@
 ---
 name: plan-with-options
-description: Bring a Cascade plan, or several open questions, as a page with inputs. Use before a large change, a redesign, or any decision with more than one question. For a single quick choice, ask one question in the session instead.
+description: Bring a Deckseed plan, or several open questions, as a page with inputs. Use before a large change, a redesign, or any decision with more than one question. For a single quick choice, ask one question in the session instead.
 ---
 
 # Plan with options
@@ -20,7 +20,7 @@ A plan or a set of decisions goes on a page that can be read and answered in one
 ## How to build it
 
 - Answers save as they are given, so they can be read back without a paste. Also give a **Copy answers** button that makes plain text, as a fallback.
-- Use Cascade's look: the neutral tokens from `styles.css`, the system font, 6px corners, and 1px borders. Light and dark mode.
+- Use Deckseed's look: the neutral tokens from `styles.css`, the system font, 6px corners, and 1px borders. Light and dark mode.
 - Follow [GitHub voice](../../../.claude/rules/github-voice.md): no first person, and no third person for the person the app is built for. Address the reader as "you".
 - Keep the source file in `.artifacts/` (gitignored), and publish from there. Republish the same file to keep the same link.
 

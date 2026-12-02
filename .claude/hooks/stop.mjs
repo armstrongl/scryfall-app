@@ -39,7 +39,7 @@ export function reminder(input) {
   const dir = input.cwd || process.cwd();
   const fingerprint = changesFingerprint(dir);
   if (!fingerprint) return null;
-  const stateFile = resolve(dir, git(dir, ["rev-parse", "--git-path", "cascade-stop-hook"]).trim());
+  const stateFile = resolve(dir, git(dir, ["rev-parse", "--git-path", "deckseed-stop-hook"]).trim());
   let last = "";
   try { last = readFileSync(stateFile, "utf8").trim(); } catch { /* first run */ }
   if (last === fingerprint) return null;

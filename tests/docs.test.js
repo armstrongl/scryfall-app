@@ -11,9 +11,31 @@ import { THIRD_PERSON, hasThirdPerson } from "../scripts/voice.mjs";
 
 const allText = () => DOC_PAGES.map(pageText).join("\n");
 
-test("the app is named Cascade, and the name never contains Scryfall", () => {
-  assert.equal(APP_NAME, "Cascade");
+test("the app is named Deckseed, and the name never contains Scryfall", () => {
+  assert.equal(APP_NAME, "Deckseed");
   assert.doesNotMatch(APP_NAME, /scryfall/i);
+});
+
+test("the files that load before the JavaScript use the app name", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, new RegExp(`<title>${APP_NAME}</title>`));
+  assert.match(html, new RegExp(`name="apple-mobile-web-app-title" content="${APP_NAME}"`));
+  assert.match(html, new RegExp(`<span data-app-name>${APP_NAME}</span>`));
+  assert.match(html, new RegExp(`>Scryfall</a>\\. ${APP_NAME} isn't made by or endorsed by Scryfall\\.`));
+  assert.match(html, new RegExp(`<p id="fan-notice">${APP_NAME} is unofficial Fan Content`));
+  const manifest = JSON.parse(readFileSync(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
+  assert.equal(manifest.name, APP_NAME);
+  assert.equal(manifest.short_name, APP_NAME);
+});
+
+test("the old app name is gone from the app and its docs", () => {
+  // Cascade is also a Magic keyword, so the help pages may name it: they are checked for the old example only.
+  const files = ["index.html", "manifest.webmanifest", "README.md", "AGENTS.md", "src/ui/data-view.js"];
+  for (const f of files) {
+    const text = readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+    assert.doesNotMatch(text, /cascade/i, f);
+  }
+  assert.doesNotMatch(allText(), /cascade-data/i);
 });
 
 test("help pages have unique IDs, a title, a summary, and content", () => {

@@ -1,6 +1,6 @@
 ---
 name: issue-sweep
-description: Work through the open Cascade issues with parallel agents, one issue per agent, each in its own worktree, each shipping its own merged pull request. Use when a session asks to work on the open issues, to clear the backlog, or to fan out agents across issues.
+description: Work through the open Deckseed issues with parallel agents, one issue per agent, each in its own worktree, each shipping its own merged pull request. Use when a session asks to work on the open issues, to clear the backlog, or to fan out agents across issues.
 ---
 
 # Sweep the open issues

@@ -64,7 +64,7 @@ const denied = (input, pattern) => {
 };
 const allowed = (input) => assert.equal(decision(input), null, `no decision: ${JSON.stringify(input.tool_input)}`);
 
-const tmp = () => mkdtempSync(join(tmpdir(), "cascade-hooks-"));
+const tmp = () => mkdtempSync(join(tmpdir(), "deckseed-hooks-"));
 
 // PreToolUse: commit messages, pull requests, issues, and comments.
 

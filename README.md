@@ -1,8 +1,8 @@
-# Cascade
+# Deckseed
 
-Cascade helps you discover Magic: The Gathering cards, learn what they do, and see how they work together. You can draw random cards or browse every card that matches your filters. You can find synergies, similar cards, and counters for any card, find combos on [Commander Spellbook](https://commanderspellbook.com), save cards to lists, check Standard and Brawl decks, import and export decks for MTG Arena, and buy the cards in paper. The app runs in your browser and gets card data and images from the [Scryfall API](https://scryfall.com/docs/api). It has no server and no accounts.
+Deckseed helps you discover Magic: The Gathering cards, learn what they do, and see how they work together. You can draw random cards or browse every card that matches your filters. You can find synergies, similar cards, and counters for any card, find combos on [Commander Spellbook](https://commanderspellbook.com), save cards to lists, check Standard and Brawl decks, import and export decks for MTG Arena, and buy the cards in paper. The app runs in your browser and gets card data and images from the [Scryfall API](https://scryfall.com/docs/api). It has no server and no accounts.
 
-Cascade is a personal app first. It's tuned for Standard and [Brawl](https://magic.wizards.com/en/formats/brawl) on [MTG Arena](https://magic.wizards.com/en/mtgarena), and for discovering cards and how they interact.
+Deckseed is a personal app first. It's tuned for Standard and [Brawl](https://magic.wizards.com/en/formats/brawl) on [MTG Arena](https://magic.wizards.com/en/mtgarena), and for discovering cards and how they interact.
 
 ## Run the app locally
 
@@ -248,8 +248,8 @@ The name must not contain "Scryfall". Don't change `APP_ID` in `src/config.js`, 
 
 ## Credits
 
-Card data and images are from [Scryfall](https://scryfall.com). Cascade is not made by or endorsed by Scryfall.
+Card data and images are from [Scryfall](https://scryfall.com). Deckseed is not made by or endorsed by Scryfall.
 
-Combo searches link to [Commander Spellbook](https://commanderspellbook.com). Cascade is not made by or endorsed by Commander Spellbook.
+Combo searches link to [Commander Spellbook](https://commanderspellbook.com). Deckseed is not made by or endorsed by Commander Spellbook.
 
-Cascade is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
+Deckseed is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.

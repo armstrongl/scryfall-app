@@ -119,7 +119,7 @@ test("the workflow runs the text check on pull requests and again when the text 
 // main in once, so the test shows that only the branch's own commits count.
 // Hooks are off, so a global commit-msg hook can't rewrite the messages.
 function runInRepo({ branchMessages, env, mergeMessage = "Merge branch main into topic for my sake" }) {
-  const dir = mkdtempSync(join(tmpdir(), "cascade-pr-text-"));
+  const dir = mkdtempSync(join(tmpdir(), "deckseed-pr-text-"));
   const git = (...args) => execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args], { cwd: dir, stdio: "ignore" });
   let n = 0;
   const commit = (message) => { writeFileSync(join(dir, `f${n++}.txt`), "x"); git("add", "."); git("commit", "-q", "-m", message); };

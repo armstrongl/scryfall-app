@@ -53,7 +53,7 @@ test("the workflow runs the tests and the changelog check on pull requests", () 
 // the merge ref that GitHub checks out for a pull request. Commit signing is
 // off, so a global signing setting can't stop the test commits.
 function runInRepo({ branchFiles, env }) {
-  const dir = mkdtempSync(join(tmpdir(), "cascade-changelog-"));
+  const dir = mkdtempSync(join(tmpdir(), "deckseed-changelog-"));
   const git = (...args) => execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...args], { cwd: dir, stdio: "ignore" });
   try {
     git("init", "-q", "-b", "main");

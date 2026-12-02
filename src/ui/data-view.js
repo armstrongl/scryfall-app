@@ -28,7 +28,7 @@ export function createDataView(app) {
   // Sync with GitHub. The fields stay across re-renders, so typed text stays.
   const repoInput = h("input", {
     id: "sync-repo", type: "text", autocomplete: "off", autocapitalize: "none", spellcheck: "false",
-    placeholder: "your-name/cascade-data",
+    placeholder: "your-name/deckseed-data",
     oninput: () => { tokenLink.href = tokenUrl(parseRepo(repoInput.value)?.owner ?? ""); },
   });
   const tokenInput = h("input", { id: "sync-token", type: "password", autocomplete: "off", autocapitalize: "none", spellcheck: "false" });
@@ -45,7 +45,7 @@ export function createDataView(app) {
 
   async function connect() {
     const parsed = parseRepo(repoInput.value);
-    if (!parsed) return syncError("Enter the repository as account/name, for example your-name/cascade-data.", repoInput);
+    if (!parsed) return syncError("Enter the repository as account/name, for example your-name/deckseed-data.", repoInput);
     const token = tokenInput.value.trim();
     if (!token) return syncError("Paste the token from GitHub into Token.", tokenInput);
     const btn = el.querySelector("#sync-connect");
@@ -106,7 +106,7 @@ export function createDataView(app) {
           h("li", {}, outLink("https://github.com/new", "Create a repository"), " on GitHub. Make it private."),
           h("li", {}, "Enter the repository below. Then ", tokenLink, ": under Repository access, choose only that repository, then generate the token."),
           h("li", { text: "Paste the token below, then select Connect." })),
-        field("Repository", repoInput, "Account and name, for example your-name/cascade-data."),
+        field("Repository", repoInput, "Account and name, for example your-name/deckseed-data."),
         field("Token", tokenInput, undefined, TIPS.syncToken),
         h("div", { class: "row wrap" }, h("button", { type: "button", id: "sync-connect", text: "Connect", onclick: connect })),
         syncSlot,

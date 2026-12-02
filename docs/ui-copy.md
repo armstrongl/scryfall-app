@@ -74,7 +74,7 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 
 | Page | Address | Summary | Links |
 | --- | --- | --- | --- |
-| Get started | `#help/get-started` | What Cascade does and where things are. | 6 |
+| Get started | `#help/get-started` | What Deckseed does and where things are. | 6 |
 | Find cards | `#help/find-cards` | Presets, filters, random draws, and Browse all. | 39 |
 | Card details | `#help/card-details` | Rules text, keywords, rulings, legality, and prices. | 19 |
 | Explore | `#help/explore` | Synergies, similar cards, counters, and combos for any card. | 7 |
@@ -89,11 +89,11 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 
 | Kind | Text |
 | --- | --- |
-| text | Cascade |
+| text | Deckseed |
 | meta | Discover Magic: The Gathering cards, see how they work together, and build Standard and Brawl decks for MTG Arena. |
-| meta | Cascade |
+| meta | Deckseed |
 | text | Skip to content |
-| text | Cascade |
+| text | Deckseed |
 | aria-label | Views |
 | text | Discover |
 | text | Lists |
@@ -105,8 +105,8 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | text | This app needs JavaScript. |
 | text | Card data and images from |
 | text | Scryfall |
-| text | . Cascade isn't made by or endorsed by Scryfall. |
-| text | Cascade is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. |
+| text | . Deckseed isn't made by or endorsed by Scryfall. |
+| text | Deckseed is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. |
 
 ## `src/main.js`
 
@@ -252,9 +252,9 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | text | Storage: persistent |
 | text | Storage: the browser can clear it |
 | text | Storage: the browser can clear it (this browser does not report persistence) |
-| placeholder | your-name/cascade-data |
+| placeholder | your-name/deckseed-data |
 | text | Create a token |
-| text | Enter the repository as account/name, for example your-name/cascade-data. |
+| text | Enter the repository as account/name, for example your-name/deckseed-data. |
 | text | Paste the token from GitHub into Token. |
 | message | Connecting to GitHub… |
 | announce | Connecting to GitHub. |
@@ -271,7 +271,7 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | text | Enter the repository below. Then |
 | text | Paste the token below, then select Connect. |
 | field | Repository |
-| field | Account and name, for example your-name/cascade-data. |
+| field | Account and name, for example your-name/deckseed-data. |
 | field | Token |
 | text | Connect |
 | text | Learn more about sync |

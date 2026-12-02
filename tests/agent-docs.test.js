@@ -251,7 +251,7 @@ test("code comments never use the first person", () => {
 test("git keeps the shared .claude files, even with a global ignore for .claude", { skip: !HAS_GIT && "needs git" }, () => {
   // A global ignore file like the one on the development machines. With
   // --no-index, git checks the rules even for files that are committed.
-  const dir = mkdtempSync(join(tmpdir(), "cascade-ignore-"));
+  const dir = mkdtempSync(join(tmpdir(), "deckseed-ignore-"));
   const excludes = join(dir, "gitignore");
   writeFileSync(excludes, ".claude\n**/.claude\n");
   const isIgnored = (f) => {

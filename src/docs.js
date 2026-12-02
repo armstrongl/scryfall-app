@@ -590,7 +590,7 @@ export const DOC_PAGES = [
           {
             steps: [
               `On GitHub, ${link("create a repository", GITHUB_NEW_REPO)}. Make it **Private**. The app doesn't connect to a ${link("public repository", GITHUB_PRIVATE)}, because anyone can read one.`,
-              "In the app, open **Data**. Under **Sync with GitHub**, enter the repository as account/name, for example your-name/cascade-data.",
+              "In the app, open **Data**. Under **Sync with GitHub**, enter the repository as account/name, for example your-name/deckseed-data.",
               "Select **Create a token**. GitHub opens with the token's name, your account, and the **Contents** permission filled in. Under **Repository access**, select **Only select repositories**, choose your repository, then select **Generate token**.",
               "Copy the token. Paste it into **Token**, then select **Connect**.",
               "On each of your other devices, connect to the same repository. You can use the same token, or make a token for each device.",

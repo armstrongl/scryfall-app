@@ -8,7 +8,7 @@ paths:
 
 # Design
 
-Cascade's look is a blend of GitHub's [Primer](https://primer.style) and Vercel's [Geist](https://vercel.com/geist/introduction): clean and neutral, with color from the cards. The playful Brewmancer look was turned down on 7 November 2026, and this blend replaced it.
+Deckseed's look is a blend of GitHub's [Primer](https://primer.style) and Vercel's [Geist](https://vercel.com/geist/introduction): clean and neutral, with color from the cards. The playful Brewmancer look was turned down on 7 November 2026, and this blend replaced it.
 
 ## Tokens
 
@@ -25,6 +25,10 @@ Cascade's look is a blend of GitHub's [Primer](https://primer.style) and Vercel'
 
 - The system font stack (`--font`). The mono stack (`--mono`) only for data.
 - Sentence case everywhere. In help text, UI labels are in bold.
+
+## App icon
+
+The app icon is a white card in front of a gray card, with a blue sprout on the front card: a deck and a seed, for the name Deckseed. It replaced the three cascading cards on 2 December 2026, when the app was renamed from Cascade. `icons/icon.svg` is the source. `scripts/make-icons.js` draws the same shapes into the PNG files, so change both together and run `node scripts/make-icons.js`.
 
 ## Buttons and icons
 

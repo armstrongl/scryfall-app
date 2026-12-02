@@ -890,3 +890,28 @@ Discover gets seven more built-in presets, and a preset now applies as soon as i
 ## Known problems
 
 - On Windows and Linux, and in Firefox, the arrow keys on a closed list change the choice, so each press applies a preset and opens the filter groups it uses. Those groups stay open after moving on. Safari and Chrome on a Mac, iPhone, and iPad open the list instead.
+
+# Rename to Deckseed (2 December 2026)
+
+The app is now called Deckseed, with a new icon. Another Magic: The Gathering app, [Cascade: MTG Card Scanner](https://apps.apple.com/us/app/cascade-mtg-card-scanner/id1528247277), already uses the name Cascade for a deck builder and collection tracker.
+
+## What changed
+
+- `APP_NAME` in `src/config.js`, the name in `index.html` and `manifest.webmanifest`, the README, the agent instructions and skills, and the example sync repository (`your-name/deckseed-data`).
+- The icon: a white card in front of a gray card, with a blue sprout on the front card. `icons/icon.svg` and `scripts/make-icons.js` draw the same shapes, and the PNG files are drawn again.
+
+## Decisions
+
+- `APP_ID`, `DB_NAME`, and `SYNC_FILE_NAME` stay as they are. Saved lists, backups, and the GitHub sync file don't use the app name, so they keep working.
+- The token link in **Sync with GitHub** now names new tokens "Deckseed sync". Existing tokens keep working.
+- The Scryfall lock file in `scripts/scryfall-lock.sh` keeps its old path, so that branches from before the rename and after it share one lock.
+- The repository is still named `scryfall-app`, so the GitHub Pages address doesn't change.
+
+## Tests
+
+- Written first: the name test and the old-name test in `tests/docs.test.js`. Both failed on the old name before the rename. The test for the files that load before the JavaScript was added at the same time. It passed on the old name too, because it compares each file with `APP_NAME`.
+- The browser checks for the name in `scripts/check-ui.mjs` now expect Deckseed and look for the old names only in the title, the header, and the footer, because Cascade is also a Magic keyword.
+
+## Known problems
+
+- A rename of the repository is a manual step. GitHub doesn't redirect the old address of a project site after a rename ([Renaming a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)). On an iPhone or iPad, an app on the Home Screen keeps its own storage, so an app added again at the new address can start empty. Export a backup or turn on GitHub sync before a repository rename.

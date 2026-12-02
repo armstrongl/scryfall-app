@@ -261,9 +261,10 @@ async function discoverTips(b, check) {
 /** Header, name, nerd mode, and the clean look. */
 async function shell(b, width, check) {
   const { ev } = b;
-  check("the app is named Cascade", (await ev("document.title")) === "Cascade" && (await ev(`document.querySelector(".brand").textContent.trim()`)) === "Cascade",
+  check("the app is named Deckseed", (await ev("document.title")) === "Deckseed" && (await ev(`document.querySelector(".brand").textContent.trim()`)) === "Deckseed",
     await ev("document.title"));
-  check("the old name is gone from the page", !(await ev(`/Brewmancer/.test(document.documentElement.outerHTML)`)));
+  // Cascade is also a Magic keyword, so look only where the app names itself, and match case.
+  check("the old names are gone from the page", !(await ev(`[document.title, document.querySelector(".brand").textContent, document.querySelector("footer")?.textContent ?? ""].some((t) => /Brewmancer|Cascade/.test(t))`)));
   const toggle = "#density-toggle";
   // Nerd mode tooltip: on hover and on focus, described for screen readers, closed by Escape.
   const tipVisible = `(() => { const t = document.getElementById(document.querySelector("${toggle}").getAttribute("aria-describedby") ?? ""); return !!t && t.getAttribute("role") === "tooltip" && getComputedStyle(t).display !== "none" && t.getBoundingClientRect().width > 0; })()`;
@@ -1487,7 +1488,7 @@ async function sync(b, gh, check) {
   await ev(click("#sync-connect"));
   check("a refused token is reported", await until(`/refused the token/.test(document.querySelector("#sync-section .msg-error")?.textContent ?? "")`, 5000));
   check("a refused token doesn't connect", await ev(`!document.querySelector("#sync-now")`));
-  check("the app sends no User-Agent of its own to GitHub", gh.requests.every((r) => !("User-Agent" in r.headers) || !/Cascade|card-?discovery/i.test(r.headers["User-Agent"])));
+  check("the app sends no User-Agent of its own to GitHub", gh.requests.every((r) => !("User-Agent" in r.headers) || !/Deckseed|card-?discovery/i.test(r.headers["User-Agent"])));
 
   await ev(setValue("#sync-token", GH_TOKEN));
   await ev(click("#sync-connect"));

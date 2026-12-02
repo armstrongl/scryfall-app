@@ -7,6 +7,16 @@ Sections:
 - **Added**, **Changed**, **Fixed**, and **Removed** cover what someone using the app sees.
 - **Project** covers changes for people and agents who work on the code: tests, scripts, and agent instructions.
 
+## 2 December 2026
+
+### Changed
+
+- The app is now called Deckseed, with a new icon: a card in front of a deck, with a sprout on the front card. Saved lists, backups, and GitHub sync keep working, and the address of the app doesn't change. An app on the Home Screen keeps its old icon until it is added again. ([#91](https://github.com/armstrongl/scryfall-app/pull/91))
+
+### Project
+
+- Tests for the app name in `index.html` and `manifest.webmanifest`, and for the old name in the app and its docs. `scripts/make-icons.js` draws the new icon. ([#91](https://github.com/armstrongl/scryfall-app/pull/91))
+
 ## 25 November 2026
 
 ### Added

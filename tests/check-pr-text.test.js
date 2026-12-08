@@ -176,7 +176,7 @@ test("ordinary text that keeps the voice rules is not flagged", () => {
 });
 
 test("the narrower lists still find the real first and third person", () => {
-  for (const line of ["The developer asked for it", "Asked by the own" + "er", "Help u" + "s", "U" + "s too", "The lists are mi" + "ne", "I" + " fixed it"]) {
+  for (const line of ["The developer asked for it", "Asked by the own" + "er", "Asked by the repository own" + "er", "The own" + "er/maintainer asked", "Help u" + "s", "U" + "s too", "The lists are mi" + "ne", "I" + " fixed it"]) {
     assert.equal(voiceProblems(line).length, 1, line);
   }
 });

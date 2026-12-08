@@ -11,7 +11,7 @@ Sections:
 
 ### Project
 
-- The voice word lists in `scripts/voice.mjs` no longer flag "developer tools", "repository owner", "I-beam", "@me", the card "Mine, Mine, Mine!", or "US" in capitals. The `pr-text` check, the voice tests, and the hooks all use these lists. ([#92](https://github.com/armstrongl/scryfall-app/pull/92))
+- The voice word lists in `scripts/voice.mjs` no longer flag "developer tools", "owner and name", "I-beam", "@me", the card "Mine, Mine, Mine!", or "US" in capitals. The `pr-text` check, the voice tests, and the hooks all use these lists. ([#92](https://github.com/armstrongl/scryfall-app/pull/92))
 
 ## 2 December 2026
 

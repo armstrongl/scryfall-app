@@ -7,6 +7,12 @@ Sections:
 - **Added**, **Changed**, **Fixed**, and **Removed** cover what someone using the app sees.
 - **Project** covers changes for people and agents who work on the code: tests, scripts, and agent instructions.
 
+## 8 December 2026
+
+### Project
+
+- CodeQL code scanning of the JavaScript on every pull request, on each push to `main`, and once a week, in `.github/workflows/codeql.yml`. It isn't one of the required checks. ([#93](https://github.com/armstrongl/scryfall-app/pull/93))
+
 ## 2 December 2026
 
 ### Changed

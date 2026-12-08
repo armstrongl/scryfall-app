@@ -24,14 +24,21 @@ test("the CodeQL workflow asks only for the permissions that it needs", () => {
   const text = yml();
   assert.match(text, /^permissions:\n {2}contents: read$/m, "read-only by default");
   assert.match(text, /^ {6}security-events: write$/m, "the scan job uploads its results");
-  assert.doesNotMatch(text, /write-all|contents: write|pull-requests: write/);
+  assert.doesNotMatch(text, /write-all/);
+  const writes = text.split("\n").filter((l) => /:\s*write\s*$/.test(l)).map((l) => l.trim());
+  assert.deepEqual(writes, ["security-events: write"], "no other write permission");
 });
 
 test("the CodeQL workflow installs nothing and keeps event data out of commands", () => {
   const text = yml();
   assert.doesNotMatch(text, /npm (?:install|ci)|setup-node/, "the scan needs no packages");
   const exprLines = text.split("\n").filter((l) => l.includes("${{"));
-  assert.deepEqual(exprLines.filter((l) => !/^\s+group: [-\w${}.|| ]+$/.test(l)), []);
+  assert.deepEqual(exprLines.filter((l) => !/^\s+(?:group: [-\w${}.|| ]+|cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\})$/.test(l)), []);
+});
+
+test("only a new push to a pull request cancels a running scan", () => {
+  // On main, a merge or the weekly run would cancel a scan and leave a failed mark.
+  assert.match(yml(), /^ {2}cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}$/m);
 });
 
 test("the CodeQL workflow is separate from the three required checks", () => {

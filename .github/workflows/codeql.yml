@@ -16,10 +16,11 @@ on:
 permissions:
   contents: read
 
-# A new push cancels the scan it replaces.
+# A new push to a pull request cancels the scan it replaces. On main, a merge
+# or the weekly run waits for the running scan, so no commit gets a cancelled mark.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   analyze:

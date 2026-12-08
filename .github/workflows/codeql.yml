@@ -1,0 +1,38 @@
+# Scans the JavaScript with CodeQL for unsafe use of user text and card data,
+# such as innerHTML. This is the advanced setup, a workflow file, because the
+# default setup is a repository setting (issue #73). It runs beside the three
+# required checks in check.yml and doesn't hold them up.
+name: CodeQL
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    # Mondays at 14:20 UTC.
+    - cron: '20 14 * * 1'
+
+permissions:
+  contents: read
+
+# A new push cancels the scan it replaces.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:javascript-typescript

@@ -11,6 +11,7 @@ paths:
   - "tests/hooks.test.js"
   - "tests/check-pr-text.test.js"
   - "tests/check-changelog.test.js"
+  - "tests/codeql.test.js"
 ---
 
 # Agent tooling
@@ -35,7 +36,8 @@ The hooks, GitHub checks, and tests that enforce the agent rules. [GitHub voice]
 
 - Pass event data through `env:`. Never put `${{ }}` inside `run:`. `tests/check-changelog.test.js` fails when an expression sits anywhere but an `env` line or the `concurrency` group ([#34](https://github.com/armstrongl/scryfall-app/pull/34)).
 - A new job gets a test that the workflow runs it, like the workflow tests in `tests/check-changelog.test.js` and `tests/check-pr-text.test.js`.
-- Add a new job to the list in [issue #35](https://github.com/armstrongl/scryfall-app/issues/35), and to `AGENTS.md`, so it is made required with the others.
+- `.github/workflows/codeql.yml` scans the JavaScript with CodeQL ([issue #73](https://github.com/armstrongl/scryfall-app/issues/73)). It is the advanced setup, a workflow file, so it needs no repository setting. It isn't one of the required checks. `tests/codeql.test.js` checks its triggers, its permissions, and that it installs nothing. If GitHub's default setup for CodeQL is ever turned on, it blocks the results of this workflow, so keep only one of the two.
+- Add a new required job to the list in [issue #35](https://github.com/armstrongl/scryfall-app/issues/35), and to `AGENTS.md`, so it is made required with the others.
 
 ## Claude Code hooks
 

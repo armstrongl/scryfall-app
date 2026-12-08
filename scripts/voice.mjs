@@ -4,14 +4,24 @@
 // and no dependencies, so any Node.js script or hook can import it.
 // .claude/rules/github-voice.md has the rules these lists enforce.
 
-/** First-person words. Test a line with hasFirstPerson(), which strips quotes and code first. */
-export const FIRST_PERSON = /\bI\b|\bI'(?:m|ve|d|ll)\b|\b(?:my|me|myself|mine|we|we're|we've|our|ours|us)\b/i;
+/**
+ * First-person words. Test a line with hasFirstPerson(), which strips quotes and code first.
+ * A capital "I" before a hyphen is a shape, as in "I-beam". A word after "@" is a
+ * GitHub mention, as in "@me".
+ */
+export const FIRST_PERSON = /\bI\b(?!-)|\bI'(?:m|ve|d|ll)\b|(?<!@)\b(?:my|me|myself|mine|we|we're|we've|our|ours|us)\b/i;
 
-/** Proper names that contain a first-person word, such as a page on Commander Spellbook. */
-export const NAMES = /Find My Combos/g;
+/**
+ * Proper names that contain a first-person word, such as a page on Commander
+ * Spellbook, a card name, or "US" in capitals for the country. Case counts here.
+ */
+export const NAMES = /Find My Combos|Mine, Mine, Mine!|\bUS\b/g;
 
-/** Third-person words and roles for the person the app is built for. */
-export const THIRD_PERSON = /\bowner(?:'s|s)?\b|\bshe(?:'s)?\b|\bher\b|\bhers\b|\bherself\b|\bthe developer\b|\bLarah\b/i;
+/**
+ * Third-person words and roles for the person the app is built for. GitHub sync
+ * names a "repository owner", and the browser has "developer tools", so those don't match.
+ */
+export const THIRD_PERSON = /(?<!repository )\bowner(?:'s|s)?\b(?! and name\b)(?!\/)|\bshe(?:'s)?\b|\bher\b|\bhers\b|\bherself\b|\bthe developer\b(?! (?:tools|console|mode)\b)|\bLarah\b/i;
 
 /** A Claude Code session link, session trailer, or session ID. Built in parts, so this file doesn't match it. */
 export const SESSION = new RegExp(["claude\\.ai/code/" + "session", "Claude-" + "Session:", "session_" + "01[A-Za-z0-9]{10,}"].join("|"), "i");

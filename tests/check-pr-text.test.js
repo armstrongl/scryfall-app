@@ -167,3 +167,16 @@ test("the script fails a session trailer in a merge commit on the branch", () =>
 test("the script stops when it has no title", () => {
   assert.equal(runInRepo({ branchMessages: ["Add a check"], env: {} }).status, 2);
 });
+
+// Issue #61: text that keeps the voice rules but matched the word lists.
+test("ordinary text that keeps the voice rules is not flagged", () => {
+  for (const line of ["Open the developer tools.", "Use the developer console", "Turn on the developer mode", "Ask for the repository own" + "er and name.", "Read own" + "er/repo from the field", "Fix the I-beam cursor.", "Run gh pr list --author @me.", "Draw Mine, Mine, Mine! from the list", "Show US prices."]) {
+    assert.deepEqual(voiceProblems(line), [], line);
+  }
+});
+
+test("the narrower lists still find the real first and third person", () => {
+  for (const line of ["The developer asked for it", "Asked by the own" + "er", "Help u" + "s", "U" + "s too", "The lists are mi" + "ne", "I" + " fixed it"]) {
+    assert.equal(voiceProblems(line).length, 1, line);
+  }
+});

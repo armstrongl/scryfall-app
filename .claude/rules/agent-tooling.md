@@ -21,7 +21,7 @@ The hooks, GitHub checks, and tests that enforce the agent rules. [GitHub voice]
 ## One source for the word lists
 
 - `scripts/voice.mjs` holds the voice lists and `voiceProblems()`. `tests/agent-docs.test.js`, `tests/docs.test.js`, `scripts/check-pr-text.mjs`, and `.claude/hooks/pre-tool-use.mjs` import it, so a text the hook lets through also passes `pr-text` ([#55](https://github.com/armstrongl/scryfall-app/pull/55), [#62](https://github.com/armstrongl/scryfall-app/pull/62)). Keep it plain ESM with no DOM and no dependencies, so any script or hook can import it.
-- Change a list only there. Don't add a local exception in a test, the hook, or the check. False matches such as "developer tools" and "repository owner" belong in [issue #61](https://github.com/armstrongl/scryfall-app/issues/61).
+- Change a list only there. Don't add a local exception in a test, the hook, or the check. [Issue #61](https://github.com/armstrongl/scryfall-app/issues/61) removed the known false matches: "developer tools", "owner and name", "owner/repo", "I-beam", "@me", the card "Mine, Mine, Mine!", and "US" in capitals. Add a test in `tests/check-pr-text.test.js` for each new false match, and keep a test that the real word still matches.
 - Build the session pattern from parts in any file that names it, as `scripts/voice.mjs`, `.githooks/commit-msg`, and `tests/hooks.test.js` do, so the file doesn't fail its own check.
 
 ## How a check is built

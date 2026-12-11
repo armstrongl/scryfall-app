@@ -6,7 +6,7 @@
 import { MAX_DRAW, MIN_DRAW, POOL_DEBOUNCE_MS, SMALL_POOL_SIZE } from "../config.js";
 import { cardKey, makeSnapshot } from "../cards.js";
 import { drawBatch, planCount, recentKeys, sampleFromPool } from "../draw.js";
-import { SORT_DIRECTIONS, SORT_OPTIONS, browseParams, emptyBrowse, mergePage, normalizeSort } from "../browse.js";
+import { SORT_DIRECTIONS, SORT_OPTIONS, browseParams, emptyBrowse, loadMessage, mergePage, normalizeSort } from "../browse.js";
 import { buildQuery, emptyCriteria, filterChips, isEmptyCriteria, localDay, newestSetPreset, normalizeCriteria, scryfallSearchUrl } from "../query.js";
 import { builtInPresets, matchingPreset } from "../presets.js";
 import { errorMessage } from "../scryfall.js";
@@ -144,8 +144,8 @@ export function createDiscoverView(app) {
     if (!p) return;
     chosenId = p.id;
     form.set(p.criteria);
-    onCriteria(form.get());
-    announce(`Applied the preset ${p.name}.`);
+    const stale = onCriteria(form.get());
+    announce(`Applied the preset ${p.name}.${stale ? ` ${stale}` : ""}`);
   }
   function showNameForm(formMode) {
     const p = selectedPreset();
@@ -201,7 +201,10 @@ export function createDiscoverView(app) {
   }
 
   // Filters, chips, and preview ----------------------------------------------------
-  const form = createCriteriaForm((c) => onCriteria(c), { loadSets: () => app.client.sets() });
+  const form = createCriteriaForm((c) => {
+    const stale = onCriteria(c);
+    if (stale) announce(stale);
+  }, { loadSets: () => app.client.sets() });
   const filtersPanel = h("div", { id: "filters-panel", class: "filters-panel", hidden: true }, form.el);
   const filtersToggle = h("button", {
     type: "button",
@@ -221,6 +224,11 @@ export function createDiscoverView(app) {
   // The page doesn't show the query itself. Scryfall's site shows it.
   const openLink = h("a", { id: "open-scryfall", class: "button ghost", target: "_blank", rel: "noopener", text: "Open on Scryfall" });
 
+  /**
+   * Applies the filters. When shown Browse results no longer match, the
+   * status line says so. Returns that note the first time it shows, for the
+   * caller to put in its own announce() message, or "".
+   */
   function onCriteria(criteria) {
     cleared = null;
     current = buildQuery(criteria);
@@ -228,9 +236,12 @@ export function createDiscoverView(app) {
     renderPreview();
     app.saveSettings({ lastCriteria: criteria }, { quiet: true });
     schedulePool();
-    if (browse.cards.length && browse.query !== current.query) {
-      replace(browseStatus, "The filters changed. Select Show cards to update the list.");
+    const stale = "The filters changed. Select Show cards to update the list.";
+    if (browse.cards.length && browse.query !== current.query && browseStatus.textContent !== stale) {
+      replace(browseStatus, stale);
+      return stale;
     }
+    return "";
   }
 
   // One button removes every filter, including the Scryfall search. Undo
@@ -243,20 +254,20 @@ export function createDiscoverView(app) {
   function clearAll() {
     const before = form.snapshot();
     form.set(emptyCriteria());
-    onCriteria(form.get());
+    const stale = onCriteria(form.get());
     cleared = before;
     // A note about a search from Explore no longer fits.
     drawNotes.replaceChildren();
     renderChips();
     undoClearBtn.focus();
-    announce("Cleared all filters. Select Undo clear all to put them back.");
+    announce(`Cleared all filters. Select Undo clear all to put them back.${stale ? ` ${stale}` : ""}`);
   }
   function undoClear() {
     if (!cleared) return;
     form.restore(cleared);
-    onCriteria(form.get());
+    const stale = onCriteria(form.get());
     clearAllBtn.focus();
-    announce("Put the filters back.");
+    announce(`Put the filters back.${stale ? ` ${stale}` : ""}`);
   }
 
   function renderChips() {
@@ -277,8 +288,8 @@ export function createDiscoverView(app) {
         text: "×",
         onclick: () => {
           form.set({ ...form.get(), ...c.clear });
-          onCriteria(form.get());
-          announce(`Removed the filter ${c.label}.`);
+          const stale = onCriteria(form.get());
+          announce(`Removed the filter ${c.label}.${stale ? ` ${stale}` : ""}`);
           (chipList.querySelector(".chip-x") ?? filtersToggle).focus();
         },
       }))));
@@ -380,6 +391,7 @@ export function createDiscoverView(app) {
     loadMoreBtn.disabled = false;
     cancelBtn.hidden = true;
     progress.textContent = "";
+    results.removeAttribute("aria-busy");
   }
 
   function setMode(next, user) {
@@ -408,7 +420,8 @@ export function createDiscoverView(app) {
   const cancelBtn = h("button", { type: "button", text: "Cancel", hidden: true, onclick: () => { drawController?.abort(); browseController?.abort(); } });
   const progress = h("p", { class: "progress", "aria-live": "polite" });
   const drawNotes = h("div", { class: "draw-notes" });
-  const browseStatus = h("p", { class: "browse-status", tabindex: "-1", "aria-live": "polite" });
+  // Not a live region: announce() speaks each load once (issue #81).
+  const browseStatus = h("p", { class: "browse-status", tabindex: "-1" });
   const results = h("div", { class: "results", role: "region", "aria-label": "Cards" });
   const loadMoreBtn = h("button", { type: "button", class: "load-more", hidden: true, text: "Load more", onclick: () => loadPage(false) });
 
@@ -583,6 +596,8 @@ export function createDiscoverView(app) {
     loadMoreBtn.disabled = true;
     cancelBtn.hidden = false;
     replace(browseStatus, page === 1 ? "Loading cards…" : `Loading page ${page}…`);
+    // Screen readers hold the new cards until the load ends.
+    results.setAttribute("aria-busy", "true");
     try {
       const list = pageCache.get(key) ?? await app.client.search(browse.query, browseParams(browse.sort, page), controller.signal);
       // A load replaced by a newer one, a mode switch, or a new search does nothing.
@@ -597,7 +612,7 @@ export function createDiscoverView(app) {
       const name = SORT_OPTIONS.find((o) => o.value === browse.sort.order)?.label ?? browse.sort.order;
       const label = name[0].toLowerCase() + name.slice(1);
       replace(browseStatus, `Showing ${formatNumber(browse.cards.length)} of ${formatNumber(browse.total ?? browse.cards.length)} cards, sorted by ${label}.`);
-      announce(`Showing ${browse.cards.length} of ${browse.total} cards.`);
+      announce(loadMessage({ before: start, shown: browse.cards.length, total: browse.total }));
     } catch (e) {
       if (browseController !== controller) return;
       if (e.kind === "cancelled") {
@@ -619,6 +634,7 @@ export function createDiscoverView(app) {
 
   /** Puts the Browse controls back after a load ends. */
   function finishLoad() {
+    results.removeAttribute("aria-busy");
     showBtn.disabled = false;
     loadMoreBtn.disabled = false;
     cancelBtn.hidden = true;
@@ -781,11 +797,12 @@ export function createDiscoverView(app) {
      */
     load(criteria, note, opts = {}) {
       cancelAll();
+      // Clear the old results first, so the new filters don't mark them stale.
+      browse = emptyBrowse("");
       form.set(criteria);
       onCriteria(form.get());
       results.replaceChildren();
       applyHide();
-      browse = emptyBrowse("");
       replace(drawNotes, message("info", note));
       if (opts.mode) setMode(opts.mode, false);
       if (opts.sort) setSort(opts.sort, { quiet: true, persist: false });

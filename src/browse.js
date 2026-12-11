@@ -77,3 +77,20 @@ export function mergePage(state, list) {
     nextPage: state.nextPage + 1,
   };
 }
+
+/**
+ * The one message a screen reader hears when a Browse load ends. A first
+ * page says how many cards show. Load more says how many cards came.
+ * @param {{before: number, shown: number, total: number|null}} counts
+ *   before: cards shown before the load. shown: cards shown after it.
+ */
+export function loadMessage({ before, shown, total }) {
+  const n = (x) => new Intl.NumberFormat().format(x);
+  const of = typeof total === "number" ? ` of ${n(total)}` : "";
+  if (before === 0) {
+    const count = typeof total === "number" ? total : shown;
+    return `Showing ${n(shown)}${of} ${count === 1 ? "card" : "cards"}.`;
+  }
+  const added = shown - before;
+  return `Loaded ${n(added)} more ${added === 1 ? "card" : "cards"}, ${n(shown)}${of} shown.`;
+}

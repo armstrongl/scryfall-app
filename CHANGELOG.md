@@ -7,6 +7,12 @@ Sections:
 - **Added**, **Changed**, **Fixed**, and **Removed** cover what someone using the app sees.
 - **Project** covers changes for people and agents who work on the code: tests, scripts, and agent instructions.
 
+## 10 December 2026
+
+### Project
+
+- The voice word lists in `scripts/voice.mjs` no longer flag "developer tools", "owner and name", "I-beam", "@me", the card "Mine, Mine, Mine!", or "US" in capitals. The `pr-text` check, the voice tests, and the hooks all use these lists. ([#92](https://github.com/armstrongl/scryfall-app/pull/92))
+
 ## 2 December 2026
 
 ### Changed

@@ -9,6 +9,10 @@ Sections:
 
 ## 10 December 2026
 
+### Changed
+
+- **Export for Arena** writes the list name in an **About** block at the start of the text, so the deck keeps its name in MTG Arena. A collection exports too, with every card except **Maybe** in the main deck. ([#95](https://github.com/armstrongl/scryfall-app/pull/95))
+
 ### Fixed
 
 - A screen reader now hears one message each time Browse loads cards, such as "Loaded 175 more cards, 350 of 600 shown." It no longer hears the same news twice, or "Loading page 2…" first. ([#96](https://github.com/armstrongl/scryfall-app/pull/96))

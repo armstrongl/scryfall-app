@@ -103,7 +103,7 @@ To try a different build without losing the one that works, open the list, selec
    Legality comes from the card data saved with the list. To get current data, select **More**, then **Refresh card data**.
 4. Check **Deck stats** for the mana curve, the colored mana symbols, and the card types.
 5. To see how the deck might start a game, select **Sample hand**. It shuffles the main deck and draws 7 cards. **Draw a card** draws for the next turns, and **Mulligan** follows the London mulligan: draw 7 new cards, then select **Put on bottom** under one card for each mulligan. In Brawl, the first mulligan is free. The panel also shows the odds of 2 to 4 lands in the opening hand, of a land to play each turn up to turn 4, and of a card with mana value 2 by turn 2. MTG Arena picks best-of-one opening hands in its own way, which Wizards of the Coast hasn't published, so the sample hand doesn't copy it.
-6. Select **Export for Arena**, then select **Copy**. For a Brawl deck, the text has a Commander block and a Deck block.
+6. Select **Export for Arena**, then select **Copy**. The text starts with an **About** block with the list name, so the deck keeps that name in MTG Arena. For a Brawl deck, the text has a Commander block and a Deck block. A collection exports too, with all its cards in the main deck.
 7. In MTG Arena, open **Decks**, then select **Import**.
 
 ### Import a deck

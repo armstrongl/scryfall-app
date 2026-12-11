@@ -60,6 +60,7 @@ const RULES = {
     "tests/hooks.test.js",
     "tests/check-pr-text.test.js",
     "tests/check-changelog.test.js",
+    "tests/codeql.test.js",
   ],
 };
 const SKILLS = ["ship", "plan-with-options", "issue-sweep"];

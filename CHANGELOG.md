@@ -11,6 +11,7 @@ Sections:
 
 ### Project
 
+- CodeQL code scanning of the JavaScript on every pull request, on each push to `main`, and once a week, in `.github/workflows/codeql.yml`. It isn't one of the required checks. ([#93](https://github.com/armstrongl/scryfall-app/pull/93))
 - The voice word lists in `scripts/voice.mjs` no longer flag "developer tools", "owner and name", "I-beam", "@me", the card "Mine, Mine, Mine!", or "US" in capitals. The `pr-text` check, the voice tests, and the hooks all use these lists. ([#92](https://github.com/armstrongl/scryfall-app/pull/92))
 
 ## 2 December 2026

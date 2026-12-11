@@ -831,6 +831,35 @@ async function browse(b, check) {
   const mvs = await ev(`[...document.querySelectorAll(".results .tile")].map((t) => Number(t.dataset.mv))`);
   check("cards come in the chosen order", mvs.every((v, i) => i === 0 || v <= mvs[i - 1]), mvs.join(","));
   check("Browse says how many it shows", /Showing \d+ of \d+/.test(await ev(`document.querySelector(".browse-status").textContent`)));
+  // Load more: screen readers hear one message, and the results are busy until
+  // the load ends (issue #81). Every live region on the page is watched.
+  if (await ev(`!document.querySelector(".load-more").hidden`)) {
+    await ev(`(() => {
+      window.__loadHeard = [];
+      window.__busySeen = false;
+      const r = document.querySelector(".results");
+      new MutationObserver((records) => {
+        if (records.some((m) => m.oldValue === "true") || r.getAttribute("aria-busy") === "true") window.__busySeen = true;
+      }).observe(r, { attributes: true, attributeFilter: ["aria-busy"], attributeOldValue: true });
+      for (const el of document.querySelectorAll("[aria-live]")) {
+        new MutationObserver(() => { const t = el.textContent.trim(); if (t) window.__loadHeard.push(t); }).observe(el, { childList: true, characterData: true, subtree: true });
+      }
+    })()`);
+    const before = await ev(`document.querySelectorAll(".results .tile").length`);
+    await ev(`document.querySelector(".load-more").click()`);
+    check("Load more adds cards", await until(`document.querySelectorAll(".results .tile").length > ${before}`, 30000));
+    await until(`window.__loadHeard.length > 0`, 3000);
+    await sleep(1500);
+    const heard = await ev(`window.__loadHeard`);
+    const after = await ev(`document.querySelectorAll(".results .tile").length`);
+    const counts = await ev(`[${after} - ${before}, ${after}].map((x) => new Intl.NumberFormat().format(x))`);
+    check("Load more is announced once, with how many cards came and show", heard.length === 1 && heard[0].startsWith(`Loaded ${counts[0]} more card`) && heard[0].includes(`, ${counts[1]} of `),
+      `${JSON.stringify(heard)} after ${before} then ${after} tiles`);
+    check("the results are busy while Load more runs, and not after", await ev(`window.__busySeen && !document.querySelector(".results").hasAttribute("aria-busy")`),
+      await ev(`String(window.__busySeen) + " " + document.querySelector(".results").getAttribute("aria-busy")`));
+  } else {
+    check("Browse offers Load more for this search", false, "t:goblin t:creature fit on one page");
+  }
 }
 
 /** Lists: Export, Open on Scryfall, undo, Brawl, and stats. */

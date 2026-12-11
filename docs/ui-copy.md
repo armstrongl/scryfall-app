@@ -24,6 +24,7 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | Deck check messages | `src/deck-rules.js` |
 | Keyword explanations | `src/glossary.js` |
 | Sort names, format names, and section names | `src/browse.js` and `src/config.js` |
+| What a screen reader hears when Browse loads cards | `loadMessage()` in `src/browse.js` |
 
 ## Tooltips
 
@@ -426,7 +427,7 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | text | Delete |
 | text | Custom filters |
 | text | {…} (built in) |
-| announce | Applied the preset {…}. |
+| announce | Applied the preset {…}.{…} |
 | message | Enter a name for the preset. |
 | text | Renamed the preset to {…}. |
 | text | Saved the preset {…}. |
@@ -444,11 +445,11 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | text | The filters changed. Select Show cards to update the list. |
 | text | Clear all filters |
 | text | Undo clear all |
-| announce | Cleared all filters. Select Undo clear all to put them back. |
-| announce | Put the filters back. |
+| announce | Cleared all filters. Select Undo clear all to put them back.{…} |
+| announce | Put the filters back.{…} |
 | text | No filters: any card |
 | aria-label | Remove filter: {…} |
-| announce | Removed the filter {…}. |
+| announce | Removed the filter {…}.{…} |
 | message | Scryfall ignored part of the query: {…} |
 | text | Add a filter to see how many cards match. |
 | text | Counting cards… |
@@ -485,7 +486,6 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | text | Loading cards… |
 | text | Loading page {…}… |
 | text | Showing {…} of {…} cards, sorted by {…}. |
-| announce | Showing {…} of {…} cards. |
 | text | Showing {…} cards. |
 | text | Cancelled. |
 | text | No cards match these filters. Remove a filter and try again. |

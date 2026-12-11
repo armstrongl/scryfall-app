@@ -7,6 +7,12 @@ Sections:
 - **Added**, **Changed**, **Fixed**, and **Removed** cover what someone using the app sees.
 - **Project** covers changes for people and agents who work on the code: tests, scripts, and agent instructions.
 
+## 11 December 2026
+
+### Changed
+
+- **Export for Arena** writes the list name in an **About** block at the start of the text, so the deck keeps its name in MTG Arena. A collection exports too, with every card except **Maybe** in the main deck. ([#95](https://github.com/armstrongl/scryfall-app/pull/95))
+
 ## 10 December 2026
 
 ### Project

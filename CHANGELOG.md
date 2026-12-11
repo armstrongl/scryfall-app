@@ -7,7 +7,7 @@ Sections:
 - **Added**, **Changed**, **Fixed**, and **Removed** cover what someone using the app sees.
 - **Project** covers changes for people and agents who work on the code: tests, scripts, and agent instructions.
 
-## 8 December 2026
+## 10 December 2026
 
 ### Project
 

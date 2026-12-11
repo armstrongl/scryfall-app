@@ -469,7 +469,7 @@ export const DOC_PAGES = [
         blocks: [
           {
             steps: [
-              "Open the deck in **Lists**.",
+              "Open the deck or list in **Lists**.",
               "Select **Export for Arena**, then select **Copy**.",
               `In ${link("MTG Arena", ARENA)}, open **Decks**, then select **Import**.`,
             ],

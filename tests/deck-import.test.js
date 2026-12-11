@@ -256,7 +256,10 @@ test("round trip: Export for Arena text reads back to the same cards and section
   brawl = addCard(brawl, snap("card-legendary"), { section: "commander" }, clock);
   brawl = addCard(brawl, snap("card-normal"), {}, clock);
   brawl = addCard(brawl, snap("card-basic-land"), { quantity: 30 }, clock);
-  for (const list of [standard, brawl]) {
+  let standardBrawl = createList("Krenko for Standard Brawl", "deck", clock, "standardbrawl");
+  standardBrawl = addCard(standardBrawl, snap("card-legendary"), { section: "commander" }, clock);
+  standardBrawl = addCard(standardBrawl, snap("card-basic-land"), { quantity: 59 }, clock);
+  for (const list of [standard, brawl, standardBrawl]) {
     const want = list.entries.map((e) => [e.quantity, e.card.frontName, e.section]);
     const read = parseDeckText(arenaText(list));
     assert.deepEqual(pick(read.cards), want, list.name);

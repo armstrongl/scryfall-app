@@ -42,6 +42,15 @@ test("Arena text keeps the list name on one line", () => {
   assert.equal(arenaText(list), "About\nName Mono-Red Aggro 2\n\nDeck\n4 Llanowar Elves");
 });
 
+test("Arena text adds up two printings of one card in a deck section to one line", () => {
+  const clock = fakeClock();
+  let list = createList("D", "deck", clock);
+  list = addCard(list, snap("card-normal"), { quantity: 2 }, clock);
+  list = addCard(list, snap("card-normal", { scryfallId: "another-printing" }), { quantity: 2 }, clock);
+  assert.equal(list.entries.length, 2);
+  assert.equal(arenaText(list), "About\nName D\n\nDeck\n4 Llanowar Elves");
+});
+
 test("Arena text for a collection: every card except maybe as main deck lines, added up by name", () => {
   const clock = fakeClock();
   let list = createList("Binder", "collection", clock, "brawl");

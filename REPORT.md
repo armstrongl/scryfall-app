@@ -707,7 +707,7 @@ Where the docs were silent:
 - The lookup asks for printings by set code and collector number first. A line whose printing isn't found, or is a different card, is then asked for by name. A set code is mapped through Scryfall's `arena_code` first, then used as a Scryfall code. A code that is neither, such as `Y22` for an Alchemy set, is never guessed: the line is looked up by name.
 - The real `/cards/collection` responses show that Scryfall finds a name in any case and with other punctuation ("Lurrus of the Dream Den" finds Lurrus of the Dream-Den), and by one face name, but not by the full name of a split card ("Fire // Ice" is not found). So a name with `//` is sent as its first face, and each returned card is checked against the line's name.
 - Arena lists a companion in a **Companion** block and again in the **Sideboard**. The companion goes to the sideboard once. A companion with no sideboard copy goes to the sideboard too.
-- A deck name is read only from a `Name` line under an `About` header, the form described by guides to the Arena import. [Issue #45](https://github.com/armstrongl/scryfall-app/issues/45) still has to confirm that form before the export writes it.
+- A deck name is read only from a `Name` line under an `About` header, the form described by guides to the Arena import. The export writes that form since the 11 December 2026 section, with the MTG Arena announcement as its source.
 - A new list is a deck. An existing list keeps its kind. The **Format** choice applies to both, so importing into an existing list can change its format.
 - **Save list** waits until each line that didn't match is fixed or skipped, as the issue asks. **Skip all** skips the rest at once.
 - Changing the deck text after a lookup clears the results, and the text can't change while a lookup runs, so a save never uses cards from older text.
@@ -926,6 +926,10 @@ The app is now called Deckseed, with a new icon. Another Magic: The Gathering ap
 - A collection exports every card except **Maybe** in one **Deck** block. Before, a collection got the layout of its format field.
 - Lines with the same front name in one block add up to one line.
 
+## Changes from the plan
+
+`PLAN.md` section 8 says the main deck lines come first, with no header. The export now starts with the **About** block, so the main deck lines get a **Deck** header, the form in the announcement.
+
 ## Decisions
 
 - **The source of the form.** The [MTG Arena announcement of 19 February 2024](https://magic.wizards.com/en/news/mtg-arena/mtg-arena-announcements-february-19-2024) shows the form that the Arena import reads: `About`, then `Name` and the deck name, then a blank line and `Deck`. It is the Wizards of the Coast source for the import. It says nothing about the Arena **Export** button.
@@ -935,10 +939,12 @@ The app is now called Deckseed, with a new icon. Another Magic: The Gathering ap
 ## Tests
 
 - Written first and seen failing: the Arena text tests in `tests/export.test.js` for the name, a name with line breaks, a collection, Standard, and Brawl, and the round trip tests in `tests/deck-import.test.js` for the name and a collection.
+- Added after the code, from the review: a round trip for Standard Brawl, and a Standard deck with two printings of one card. To see them able to fail, the name line and the adding up of lines were removed in turn, then restored.
 - Added after the code: the import test with the sample text from the announcement. The import already read it. To see it able to fail, the `Name` line read in `parseDeckText()` was removed, then restored.
 - Changed: the browser check in `scripts/check-ui.mjs` now expects the **About** block with the list name. The browser checks were not run for this change.
 
 ## Known problems
 
 - No text from the Arena **Export** button with an **About** block is in the tests yet.
-
+- A list with only **Maybe** cards still shows **Export for Arena**, and the text has a name and an empty **Deck** block.
+- A collection with copies in more than one section can export more copies of a card than a deck allows. MTG Arena decides what to do with them.

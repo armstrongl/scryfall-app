@@ -11,6 +11,7 @@ paths:
   - "tests/hooks.test.js"
   - "tests/check-pr-text.test.js"
   - "tests/check-changelog.test.js"
+  - "tests/codeql.test.js"
 ---
 
 # Agent tooling
@@ -20,7 +21,7 @@ The hooks, GitHub checks, and tests that enforce the agent rules. [GitHub voice]
 ## One source for the word lists
 
 - `scripts/voice.mjs` holds the voice lists and `voiceProblems()`. `tests/agent-docs.test.js`, `tests/docs.test.js`, `scripts/check-pr-text.mjs`, and `.claude/hooks/pre-tool-use.mjs` import it, so a text the hook lets through also passes `pr-text` ([#55](https://github.com/armstrongl/scryfall-app/pull/55), [#62](https://github.com/armstrongl/scryfall-app/pull/62)). Keep it plain ESM with no DOM and no dependencies, so any script or hook can import it.
-- Change a list only there. Don't add a local exception in a test, the hook, or the check. False matches such as "developer tools" and "repository owner" belong in [issue #61](https://github.com/armstrongl/scryfall-app/issues/61).
+- Change a list only there. Don't add a local exception in a test, the hook, or the check. [Issue #61](https://github.com/armstrongl/scryfall-app/issues/61) removed the known false matches: "developer tools", "owner and name", "owner/repo", "I-beam", "@me", the card "Mine, Mine, Mine!", and "US" in capitals. Add a test in `tests/check-pr-text.test.js` for each new false match, and keep a test that the real word still matches.
 - Build the session pattern from parts in any file that names it, as `scripts/voice.mjs`, `.githooks/commit-msg`, and `tests/hooks.test.js` do, so the file doesn't fail its own check.
 
 ## How a check is built
@@ -35,7 +36,8 @@ The hooks, GitHub checks, and tests that enforce the agent rules. [GitHub voice]
 
 - Pass event data through `env:`. Never put `${{ }}` inside `run:`. `tests/check-changelog.test.js` fails when an expression sits anywhere but an `env` line or the `concurrency` group ([#34](https://github.com/armstrongl/scryfall-app/pull/34)).
 - A new job gets a test that the workflow runs it, like the workflow tests in `tests/check-changelog.test.js` and `tests/check-pr-text.test.js`.
-- Add a new job to the list in [issue #35](https://github.com/armstrongl/scryfall-app/issues/35), and to `AGENTS.md`, so it is made required with the others.
+- `.github/workflows/codeql.yml` scans the JavaScript with CodeQL ([issue #73](https://github.com/armstrongl/scryfall-app/issues/73)). It is the advanced setup, a workflow file, so it needs no repository setting. It isn't one of the required checks. `tests/codeql.test.js` checks its triggers, its permissions, and that it installs nothing. If GitHub's default setup for CodeQL is ever turned on, it blocks the results of this workflow, so keep only one of the two.
+- Add a new required job to the list in [issue #35](https://github.com/armstrongl/scryfall-app/issues/35), and to `AGENTS.md`, so it is made required with the others.
 
 ## Claude Code hooks
 

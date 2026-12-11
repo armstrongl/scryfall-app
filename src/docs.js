@@ -50,7 +50,7 @@ export const TIPS = {
   set: "Finds cards printed in any of the sets you tick. Type part of a set name, or its code, such as DSK.",
   price: "The highest paper price, in dollars (USD), from Scryfall. Arena and MTGO cards have no paper price, so this works only when Game is Paper or Any.",
   popularity: "How often Commander decks on EDHREC play the card. Staples are in the most decks. Spicy cards are rarely played, with a rank over 10,000.",
-  exportArena: "Shows the deck as text to copy and import into MTG Arena.",
+  exportArena: "Shows the list as text to copy and import into MTG Arena, with the list's name.",
   importDeck: "Makes a deck from pasted deck text, such as the text from the Export button in MTG Arena or from a deck site.",
   findCombos: "Shows the list as text to paste into Find My Combos on Commander Spellbook.",
   editInDiscover: "Opens Discover in deck mode with this deck, so you can add and remove copies from each card.",
@@ -83,6 +83,7 @@ const help = (text, id) => link(text, `#help/${id}`);
 
 const MTG = `${WIZARDS}`;
 const ARENA = `${WIZARDS}/mtgarena`;
+const ARENA_DECK_NAMES = `${WIZARDS}/news/mtg-arena/mtg-arena-announcements-february-19-2024`;
 const RULES = `${WIZARDS}/rules`;
 const BANNED = `${WIZARDS}/banned-restricted-list`;
 const BRACKETS = `${WIZARDS}/formats/commander#brackets`;
@@ -473,6 +474,7 @@ export const DOC_PAGES = [
               `In ${link("MTG Arena", ARENA)}, open **Decks**, then select **Import**.`,
             ],
           },
+          { p: `The text starts with an **About** block with a **Name** line, the form that ${link("MTG Arena announced in February 2024", ARENA_DECK_NAMES)}, so the deck keeps the list's name in MTG Arena. A collection exports too: all its cards go in the main deck. The maybe section is never exported.` },
           { p: `To find combos in a list, select **Find combos**. The ${help("Combos", "combos")} help page explains how.` },
           { p: `To see a whole list on the ${link("Scryfall", SCRYFALL_SITE)} website, select **Open on Scryfall**. A long list opens in two or more parts, because Scryfall searches have a length limit.` },
         ],

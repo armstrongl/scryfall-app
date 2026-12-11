@@ -845,7 +845,7 @@ async function lists(b, check) {
   check("Open on Scryfall links to a Scryfall search", await ev(`[...document.querySelectorAll("#view-lists a")].some((a) => a.textContent.startsWith("Open on Scryfall") && a.href.startsWith("https://scryfall.com/search"))`));
   await ev(clickText("#view-lists button", "Export for Arena"));
   await sleep(300);
-  check("export text has the card", /^1 \S/.test(await ev(`document.querySelector("textarea[aria-label='Arena deck text']")?.value ?? ""`)));
+  check("export text has the list name and the card", /^About\nName UI check\n\nDeck\n1 \S/.test(await ev(`document.querySelector("textarea[aria-label='Arena deck text']")?.value ?? ""`)));
   await ev(clickText("#view-lists button", "Find combos"));
   await sleep(300);
   check("Find combos shows the list as decklist text", /^1 \S/.test(await ev(`document.querySelector("textarea[aria-label='Decklist for Commander Spellbook']")?.value ?? ""`)));

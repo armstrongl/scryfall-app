@@ -175,9 +175,11 @@ export function createListsView(app) {
         replace(slot, h("section", { class: "panel-box", "aria-labelledby": "export-title" },
           h("h2", { id: "export-title", text: "Export for Arena" }),
           area,
-          h("p", { class: "hint", text: brawl
-            ? "In MTG Arena, open Decks, then select Import. The app writes a Commander block and a Deck block. The maybe section and the sideboard are not exported."
-            : "In MTG Arena, open Decks, then select Import. The maybe section is not exported." }),
+          h("p", { class: "hint", text: !isDeck
+            ? "In MTG Arena, open Decks, then select Import. The deck gets this list's name. Every card goes in the main deck, and the maybe section is not exported."
+            : brawl
+              ? "In MTG Arena, open Decks, then select Import. The deck gets this list's name. The app writes a Commander block and a Deck block. The maybe section and the sideboard are not exported."
+              : "In MTG Arena, open Decks, then select Import. The deck gets this list's name. The maybe section is not exported." }),
           h("div", { class: "row" }, copy, h("button", { type: "button", text: "Close", onclick: () => { slot.replaceChildren(); exportBtn.focus(); } }))));
         copy.focus();
       },

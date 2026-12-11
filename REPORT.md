@@ -915,3 +915,30 @@ The app is now called Deckseed, with a new icon. Another Magic: The Gathering ap
 ## Known problems
 
 - A rename of the repository is a manual step. GitHub doesn't redirect the old address of a project site after a rename ([Renaming a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)). On an iPhone or iPad, an app on the Home Screen keeps its own storage, so an app added again at the new address can start empty. Export a backup or turn on GitHub sync before a repository rename.
+
+# The deck name in Export for Arena (11 December 2026)
+
+**Export for Arena** now writes the list name, so a deck keeps its name after the import into MTG Arena. [Issue #45](https://github.com/armstrongl/scryfall-app/issues/45).
+
+## What changed
+
+- `arenaText()` in `src/export.js` starts the text with an **About** block and a `Name` line, then a blank line. A Standard deck gets a **Deck** header before its main deck lines.
+- A collection exports every card except **Maybe** in one **Deck** block. Before, a collection got the layout of its format field.
+- Lines with the same front name in one block add up to one line.
+
+## Decisions
+
+- **The source of the form.** The [MTG Arena announcement of 19 February 2024](https://magic.wizards.com/en/news/mtg-arena/mtg-arena-announcements-february-19-2024) shows the form that the Arena import reads: `About`, then `Name` and the deck name, then a blank line and `Deck`. It is the Wizards of the Coast source for the import. It says nothing about the Arena **Export** button.
+- **The name is on one line.** Spaces, tabs, and line breaks in a list name become one space.
+- **A collection's sideboard and commander go in the main deck.** Issue #45 asks for main deck lines for a collection. **Maybe** stays out, as for decks.
+
+## Tests
+
+- Written first and seen failing: the Arena text tests in `tests/export.test.js` for the name, a name with line breaks, a collection, Standard, and Brawl, and the round trip tests in `tests/deck-import.test.js` for the name and a collection.
+- Added after the code: the import test with the sample text from the announcement. The import already read it. To see it able to fail, the `Name` line read in `parseDeckText()` was removed, then restored.
+- Changed: the browser check in `scripts/check-ui.mjs` now expects the **About** block with the list name. The browser checks were not run for this change.
+
+## Known problems
+
+- No text from the Arena **Export** button with an **About** block is in the tests yet.
+

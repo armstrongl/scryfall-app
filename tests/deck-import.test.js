@@ -12,8 +12,11 @@ import { fakeClock, fixture, snap } from "./helpers.js";
 //   posted in https://gist.github.com/georgestephanis/76b27ac145f6bee4d82f2a8459c3243e
 //   (shortened to five cards). Arena lists the companion in a Companion block
 //   and again in the Sideboard.
-// - The About and Name block is the deck name form that deck sites describe for
-//   MTG Arena. It is not copied from an Arena export yet: issue #45.
+// - WIZARDS_SAMPLE is the deck file start in the MTG Arena announcement of 19
+//   February 2024, the source for the About and Name block:
+//   https://magic.wizards.com/en/news/mtg-arena/mtg-arena-announcements-february-19-2024
+//   The announcement covers import. Text from the Arena Export button with an
+//   About block is not here yet: issue #45.
 // - "4x", lowercase set codes, "*F*" foil marks, and headers with counts are
 //   written in the forms that deck sites use in their text exports. They are
 //   not copied from a site yet: issue #59.
@@ -47,6 +50,20 @@ Deck
 1 Daxos, Blessed by the Sun (Y22) 9`;
 
 const pick = (lines) => lines.map((l) => [l.quantity, l.name, l.section]);
+
+const WIZARDS_SAMPLE = `About
+Name Mono-Red Aggro
+
+Deck
+24 Mountain
+4 Shock`;
+
+test("reads the About and Name block in the form of the MTG Arena announcement", () => {
+  const r = parseDeckText(WIZARDS_SAMPLE);
+  assert.equal(r.name, "Mono-Red Aggro");
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(pick(r.cards), [[24, "Mountain", "main"], [4, "Shock", "main"]]);
+});
 
 test("reads Arena lines with set and collector number, and the Commander, Companion, Deck, and Sideboard blocks", () => {
   const r = parseDeckText(BRAWL_EXPORT);
@@ -241,8 +258,22 @@ test("round trip: Export for Arena text reads back to the same cards and section
   brawl = addCard(brawl, snap("card-basic-land"), { quantity: 30 }, clock);
   for (const list of [standard, brawl]) {
     const want = list.entries.map((e) => [e.quantity, e.card.frontName, e.section]);
-    assert.deepEqual(pick(parseDeckText(arenaText(list)).cards), want, list.name);
+    const read = parseDeckText(arenaText(list));
+    assert.deepEqual(pick(read.cards), want, list.name);
+    assert.equal(read.name, list.name);
+    assert.deepEqual(read.problems, []);
   }
+});
+
+test("round trip: a collection reads back as main deck cards, with its name", () => {
+  const clock = fakeClock();
+  let list = createList("Binder", "collection", clock);
+  list = addCard(list, snap("card-normal"), { quantity: 2 }, clock);
+  list = addCard(list, snap("card-flyer"), { section: "sideboard" }, clock);
+  list = addCard(list, snap("card-basic-land"), { quantity: 9, section: "maybe" }, clock);
+  const read = parseDeckText(arenaText(list));
+  assert.equal(read.name, "Binder");
+  assert.deepEqual(pick(read.cards), [[2, "Llanowar Elves", "main"], [1, "Serra Angel", "main"]]);
 });
 
 test("a blank line inside a Deck block keeps the cards in the main deck when the text has a Sideboard header", () => {

@@ -34,10 +34,11 @@ Decks are lists with `kind: "deck"` and a format in `DECK_FORMATS` (`src/config.
 ## Arena text
 
 - Text from **Export for Arena** must import back to the same cards and sections. `tests/deck-import.test.js` has the round trip. Change `arenaText()` and `parseDeckText()` together.
-- Standard exports main deck lines, then a **Sideboard** block. Brawl exports a **Commander** block, then a **Deck** block, and no sideboard. **Maybe** is never exported. Card lines use the front face name.
+- Every export starts with an **About** block with a `Name` line, then a blank line. The form comes from the [MTG Arena announcement of 19 February 2024](https://magic.wizards.com/en/news/mtg-arena/mtg-arena-announcements-february-19-2024). The name is the list name on one line.
+- Standard exports a **Deck** block, then a **Sideboard** block. Brawl exports a **Commander** block, then a **Deck** block, and no sideboard. A collection exports every card in one **Deck** block. **Maybe** is never exported. Card lines use the front face name, and lines with the same name in one block add up to one line.
 - Parsing cases from the [issue #14](https://github.com/armstrongl/scryfall-app/issues/14) review ([PR #64](https://github.com/armstrongl/scryfall-app/pull/64)): a blank line starts the sideboard only when the text has no **Sideboard** header; headers can carry a count, such as "Deck (60)"; a blank line ends a **Commander**, **Companion**, or **About** block; a companion goes to the sideboard once. Names match as "Names" in [Card data](card-data.md#names) says.
 - Import never picks the format from the text, because a **Commander** block can be Brawl or Standard Brawl. It never guesses a set code that is neither an `arena_code` nor a Scryfall code: the line is looked up by name.
-- The export doesn't write a deck name yet. [Issue #45](https://github.com/armstrongl/scryfall-app/issues/45) has to confirm the **About** and `Name` form first.
+- The announcement covers import only. Text from the Arena **Export** button with an **About** block is not in the tests yet ([issue #45](https://github.com/armstrongl/scryfall-app/issues/45)). When real export text comes in, add it to `tests/deck-import.test.js` with its source.
 
 ## Deck mode
 

@@ -52,7 +52,7 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | `TIPS.set` | `src/ui/criteria-form.js` | Finds cards printed in any of the sets you tick. Type part of a set name, or its code, such as DSK. |
 | `TIPS.price` | `src/ui/criteria-form.js` | The highest paper price, in dollars (USD), from Scryfall. Arena and MTGO cards have no paper price, so this works only when Game is Paper or Any. |
 | `TIPS.popularity` | `src/ui/criteria-form.js` | How often Commander decks on EDHREC play the card. Staples are in the most decks. Spicy cards are rarely played, with a rank over 10,000. |
-| `TIPS.exportArena` | `src/ui/lists-view.js` | Shows the deck as text to copy and import into MTG Arena. |
+| `TIPS.exportArena` | `src/ui/lists-view.js` | Shows the list as text to copy and import into MTG Arena, with the list's name. |
 | `TIPS.importDeck` | `src/ui/lists-view.js` | Makes a deck from pasted deck text, such as the text from the Export button in MTG Arena or from a deck site. |
 | `TIPS.findCombos` | `src/ui/lists-view.js` | Shows the list as text to paste into Find My Combos on Commander Spellbook. |
 | `TIPS.editInDiscover` | `src/ui/lists-view.js` | Opens Discover in deck mode with this deck, so you can add and remove copies from each card. |
@@ -79,7 +79,7 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | Card details | `#help/card-details` | Rules text, keywords, rulings, legality, and prices. | 19 |
 | Explore | `#help/explore` | Synergies, similar cards, counters, and combos for any card. | 7 |
 | Combos | `#help/combos` | Find card combos on Commander Spellbook, and learn what bracket tags mean. | 16 |
-| Lists and decks | `#help/lists-and-decks` | Save cards, check decks, draw sample hands, import and export decks for MTG Arena, and buy cards. | 22 |
+| Lists and decks | `#help/lists-and-decks` | Save cards, check decks, draw sample hands, import and export decks for MTG Arena, and buy cards. | 23 |
 | Nerd mode | `#help/nerd-mode` | More details on every card. | 2 |
 | Your data | `#help/your-data` | Where your lists are stored, and how to back them up. | 10 |
 | Sync with GitHub | `#help/sync` | Keep your lists on every device, in a private GitHub repository. | 5 |
@@ -638,8 +638,9 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | text | Copied the deck text. |
 | text | Can't copy automatically. The text is selected, so copy it by hand. |
 | text | Export for Arena |
-| text | In MTG Arena, open Decks, then select Import. The app writes a Commander block and a Deck block. The maybe section and the sideboard are not exported. |
-| text | In MTG Arena, open Decks, then select Import. The maybe section is not exported. |
+| text | In MTG Arena, open Decks, then select Import. The deck gets this list's name. Every card goes in the main deck, and the maybe section is not exported. |
+| text | In MTG Arena, open Decks, then select Import. The deck gets this list's name. The app writes a Commander block and a Deck block. The maybe section and the sideboard are not exported. |
+| text | In MTG Arena, open Decks, then select Import. The deck gets this list's name. The maybe section is not exported. |
 | text | Close |
 | text | Edit in Discover |
 | text | Find combos |

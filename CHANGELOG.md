@@ -7,15 +7,19 @@ Sections:
 - **Added**, **Changed**, **Fixed**, and **Removed** cover what someone using the app sees.
 - **Project** covers changes for people and agents who work on the code: tests, scripts, and agent instructions.
 
-## 11 December 2026
+## 10 December 2026
 
 ### Changed
 
 - **Export for Arena** writes the list name in an **About** block at the start of the text, so the deck keeps its name in MTG Arena. A collection exports too, with every card except **Maybe** in the main deck. ([#95](https://github.com/armstrongl/scryfall-app/pull/95))
 
-## 10 December 2026
+### Fixed
+
+- A screen reader now hears one message each time Browse loads cards, such as "Loaded 175 more cards, 350 of 600 shown." It no longer hears the same news twice, or "Loading page 2…" first. ([#96](https://github.com/armstrongl/scryfall-app/pull/96))
 
 ### Project
+
+- Unit tests for the Browse load message in `tests/browse.test.js`, and browser checks for **Load more** in `scripts/check-ui.mjs`. ([#96](https://github.com/armstrongl/scryfall-app/pull/96))
 
 - CodeQL code scanning of the JavaScript on every pull request, on each push to `main`, and once a week, in `.github/workflows/codeql.yml`. It isn't one of the required checks. ([#93](https://github.com/armstrongl/scryfall-app/pull/93))
 - The voice word lists in `scripts/voice.mjs` no longer flag "developer tools", "owner and name", "I-beam", "@me", the card "Mine, Mine, Mine!", or "US" in capitals. The `pr-text` check, the voice tests, and the hooks all use these lists. ([#92](https://github.com/armstrongl/scryfall-app/pull/92))

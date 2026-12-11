@@ -916,7 +916,30 @@ The app is now called Deckseed, with a new icon. Another Magic: The Gathering ap
 
 - A rename of the repository is a manual step. GitHub doesn't redirect the old address of a project site after a rename ([Renaming a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)). On an iPhone or iPad, an app on the Home Screen keeps its own storage, so an app added again at the new address can start empty. Export a backup or turn on GitHub sync before a repository rename.
 
-# The deck name in Export for Arena (11 December 2026)
+# Announce each load of cards once (10 December 2026)
+
+A screen reader heard each Browse load more than once. The Browse status line was a live region, and the same news also went through `announce()`. During **Load more**, the status line also spoke "Loading page 2…". [Issue #81](https://github.com/armstrongl/scryfall-app/issues/81) asks for one message per load, as the [Primer loading pattern](https://primer.style/ui-patterns/loading) says.
+
+## What changed
+
+- The Browse status line is no longer a live region. It still shows the same text on screen, and focus can still go to it.
+- The results have `aria-busy="true"` while **Show cards** or **Load more** runs. The attribute goes away when the load ends, is cancelled, or fails, and when the mode changes.
+- When a load ends, `announce()` sends one message from `loadMessage()` in `src/browse.js`. A first page says "Showing 175 of 600 cards." **Load more** says "Loaded 175 more cards, 350 of 600 shown."
+
+## Decisions
+
+- The message for **Load more** adds the total to the example in the issue ("Loaded 175 more cards, 350 shown"), so the message gives the same news as the status line.
+- "The filters changed. Select Show cards to update the list." was spoken only by the status line. It now goes through `announce()` when it first shows. A filter change in the form speaks it alone. A preset, a removed chip, **Clear all filters**, and **Undo clear all** add it to the end of their own message, because two `announce()` calls at the same time leave only the second. Deck mode and a search from Explore don't speak it. Deck mode announces its own start, and a search from Explore clears the old results first, so they aren't out of date.
+- "Choose a sort, then select Show cards." is no longer spoken. A switch to **Browse all** already announces "Browse every matching card."
+- The draw progress line ("Drawing 2 of 3…") stays a live region. The issue covers Browse loads only.
+
+## Tests
+
+- Written first and seen failing: `tests/browse.test.js`. It failed because `loadMessage()` didn't exist. Its two source checks, that the status line has no `aria-live` and that Browse sets and removes `aria-busy`, also fail on the old code.
+- Written first, not run yet because this change was made without Chrome: the browser checks in `browse()` in `scripts/check-ui.mjs` that **Load more** adds cards, that every live region on the page together speaks one message with the right counts, and that the results are busy during the load and not after. On the old code the status line and `announce()` both speak, so the message check fails there by design.
+- No test covers the spoken note about changed filters. It changed after the review, as the decisions above say.
+
+# The deck name in Export for Arena (10 December 2026)
 
 **Export for Arena** now writes the list name, so a deck keeps its name after the import into MTG Arena. [Issue #45](https://github.com/armstrongl/scryfall-app/issues/45).
 

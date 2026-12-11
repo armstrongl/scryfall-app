@@ -259,6 +259,7 @@ export function buildIndex(root) {
     "| Deck check messages | `src/deck-rules.js` |",
     "| Keyword explanations | `src/glossary.js` |",
     "| Sort names, format names, and section names | `src/browse.js` and `src/config.js` |",
+    "| What a screen reader hears when Browse loads cards | `loadMessage()` in `src/browse.js` |",
     "",
     "## Tooltips",
     "",

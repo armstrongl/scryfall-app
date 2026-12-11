@@ -12,8 +12,8 @@ import { fakeClock, fixture, snap } from "./helpers.js";
 //   posted in https://gist.github.com/georgestephanis/76b27ac145f6bee4d82f2a8459c3243e
 //   (shortened to five cards). Arena lists the companion in a Companion block
 //   and again in the Sideboard.
-// - The About and Name block is the deck name form that MTG Arena reads, as
-//   described in https://draftsim.com/mtg-arena-export-deck/ and other guides.
+// - The About and Name block is the deck name form that deck sites describe for
+//   MTG Arena. It is not copied from an Arena export yet: issue #45.
 // - "4x", lowercase set codes, "*F*" foil marks, and headers with counts are
 //   written in the forms that deck sites use in their text exports. They are
 //   not copied from a site yet: issue #59.

@@ -764,8 +764,8 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | text | Wildcard cost |
 | text | Wildcards needed to build this deck on MTG Arena: {…}. |
 | text | Cards by wildcard |
-| message | Not on MTG Arena, so not counted: {…}. |
-| text | Counts every copy, because owned cards aren't tracked yet. Basic lands are free. |
+| text | Can't be crafted on MTG Arena, so not counted: {…}. |
+| text | Counts every copy, because owned cards aren't tracked yet. Plains, Island, Swamp, Mountain, and Forest are free. |
 | text | Looks up every MTG Arena printing of these cards, because Arena charges the wildcard of the lowest rarity a card has had. |
 | announce | Checking the wildcard cost. |
 | announce | The deck changed during the check. Check the wildcard cost again. |

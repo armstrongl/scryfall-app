@@ -986,8 +986,8 @@ A screen reader heard each Browse load more than once. The Browse status line wa
 
 - **The lowest rarity on Arena, looked up.** Since May 2025 a card costs the wildcard of the lowest rarity it has ever had on Arena ([Wizards of the Coast](https://magic.wizards.com/en/news/mtg-arena/upcoming-improvements-to-reprints)). The saved rarity is one printing's, so a rare that was reprinted as an uncommon would count wrong. The other options were the saved rarity with no requests, or both. The lookup was chosen.
 - **Only on request.** The searches run when the button is pressed, not when a deck opens, so a deck that is only read sends no requests.
-- **Every copy counts.** Owned cards aren't tracked yet ([issue #15](https://github.com/armstrongl/scryfall-app/issues/15)). Basic lands are free and **Maybe** stays out.
-- **Cards not on Arena** are listed apart and left out of the count, because they can't be crafted.
+- **Every copy counts.** Owned cards aren't tracked yet ([issue #15](https://github.com/armstrongl/scryfall-app/issues/15)). Plains, Island, Swamp, Mountain, and Forest are free, and **Maybe** stays out. Snow-covered basics and Wastes count, because Arena treats them as cards to collect. No Wizards of the Coast page for this was found, so a test on a real Arena account would settle it.
+- **Cards that can't be crafted** are listed apart and left out of the count, because they can't be crafted.
 
 ## Tests
 

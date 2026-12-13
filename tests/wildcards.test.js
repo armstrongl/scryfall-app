@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { makeSnapshot } from "../src/cards.js";
 import { addCard, createList } from "../src/lists.js";
 import {
-  PRINTINGS_BATCH_SIZE, WILDCARD_RARITIES,
+  FREE_BASICS, PRINTINGS_BATCH_SIZE, WILDCARD_RARITIES,
   arenaPrintingsQueries, costKey, lowestArenaRarities, wildcardCost, wildcardSections, wildcardSummary,
 } from "../src/wildcards.js";
 import { fakeClock, fixture, snap } from "./helpers.js";
@@ -59,16 +59,16 @@ function standardDeck() {
   list = addCard(list, snap("card-normal"), { section: "sideboard" }, clock); // same card, counts together
   list = addCard(list, snap("card-flyer"), { quantity: 3, section: "sideboard" }, clock); // uncommon
   list = addCard(list, snap("card-basic-land"), { quantity: 20 }, clock); // free
-  list = addCard(list, snap("card-snow-basic"), { quantity: 2 }, clock); // free
+  list = addCard(list, snap("card-snow-basic"), { quantity: 2 }, clock); // common: only the five regular basics are free
   list = addCard(list, snap("card-landfall"), {}, clock); // not on Arena
   list = addCard(list, snap("card-split"), { section: "maybe" }, clock); // never counts
   return list;
 }
 
-test("the lookup asks for every counted card except basic lands, once each, on Arena", () => {
+test("the lookup asks for every counted card except the free basic lands, once each, on Arena", () => {
   const queries = arenaPrintingsQueries(standardDeck());
   assert.equal(queries.length, 1);
-  const ids = ["card-legendary", "card-planeswalker", "card-normal", "card-flyer", "card-landfall"]
+  const ids = ["card-legendary", "card-planeswalker", "card-normal", "card-flyer", "card-snow-basic", "card-landfall"]
     .map((n) => fixture(n).oracle_id);
   assert.equal(queries[0], `game:arena (${ids.map((id) => `oracleid:${id}`).join(" or ")})`);
 });
@@ -78,7 +78,7 @@ test("a big deck's lookup is split into batches", () => {
   let list = createList("Big", "deck", clock, "brawl");
   for (const card of fixture("search-page").data) list = addCard(list, makeSnapshot(card, "2026-01-01T00:00:00.000Z"), {}, clock);
   const queries = arenaPrintingsQueries(list);
-  const keys = new Set(list.entries.filter((e) => !e.card.isBasicLand).map((e) => e.card.oracleId));
+  const keys = new Set(list.entries.filter((e) => !FREE_BASICS.has(e.card.name)).map((e) => e.card.oracleId));
   assert.equal(queries.length, Math.ceil(keys.size / PRINTINGS_BATCH_SIZE));
   const asked = queries.flatMap((q) => [...q.matchAll(/oracleid:([0-9a-f-]+)/g)].map((m) => m[1]));
   assert.equal(asked.length, keys.size);
@@ -94,16 +94,17 @@ test("a deck with only basic lands needs no lookup", () => {
 });
 
 // The cost -------------------------------------------------------------------------------
-test("the cost counts copies by rarity, with basic lands free and Maybe left out", () => {
+test("the cost counts copies by rarity, with the five basic lands free and Maybe left out", () => {
   const list = standardDeck();
-  const lowest = lowestArenaRarities(["card-legendary", "card-planeswalker", "card-normal", "card-flyer"].map(fixture));
+  const lowest = lowestArenaRarities(["card-legendary", "card-planeswalker", "card-normal", "card-flyer", "card-snow-basic"].map(fixture));
   const cost = wildcardCost(list, lowest);
-  assert.deepEqual(cost.counts, { mythic: 1, rare: 2, uncommon: 3, common: 4 });
+  assert.deepEqual(cost.counts, { mythic: 1, rare: 2, uncommon: 3, common: 6 });
   assert.deepEqual(cost.cards.map((c) => [c.name, c.rarity, c.copies]), [
     ["Teferi, Hero of Dominaria", "mythic", 1],
     ["Krenko, Mob Boss", "rare", 2],
     ["Serra Angel", "uncommon", 3],
     ["Llanowar Elves", "common", 4],
+    ["Snow-Covered Forest", "common", 2],
   ]);
   assert.deepEqual(cost.notOnArena.map((c) => [c.name, c.copies]), [["Lotus Cobra", 1]]);
 });
@@ -127,6 +128,16 @@ test("Brawl counts the commander and the main deck only", () => {
   list = addCard(list, snap("card-flyer"), { section: "maybe" }, clock);
   const lowest = lowestArenaRarities(["card-legendary", "card-normal", "card-flyer"].map(fixture));
   assert.deepEqual(wildcardCost(list, lowest).counts, { mythic: 0, rare: 1, uncommon: 0, common: 1 });
+});
+
+test("a card with no Oracle ID is not asked for, and is listed apart", () => {
+  const clock = fakeClock();
+  let list = createList("Odd", "deck", clock, "standard");
+  list = addCard(list, snap("card-normal", { oracleId: null }), { quantity: 2 }, clock);
+  assert.deepEqual(arenaPrintingsQueries(list), []);
+  const cost = wildcardCost(list, new Map());
+  assert.deepEqual(cost.counts, { mythic: 0, rare: 0, uncommon: 0, common: 0 });
+  assert.deepEqual(cost.notOnArena.map((c) => [c.name, c.copies]), [["Llanowar Elves", 2]]);
 });
 
 test("an empty deck costs nothing", () => {

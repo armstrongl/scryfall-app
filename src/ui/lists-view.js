@@ -617,8 +617,10 @@ export function createListsView(app) {
   /** The MTG Arena wildcard cost: a button that checks it, then the result. */
   function wildcardPart(list) {
     const stored = wildcardsByList.get(list.id);
-    const state = stored && stored.key === costKey(list) ? stored : null;
-    const busy = state?.status === "busy";
+    // A check that is still running shows as busy even when the deck changed
+    // during it, so a press never does nothing.
+    const busy = stored?.status === "busy";
+    const state = busy || stored?.key === costKey(list) ? stored : null;
     const btn = h("button", {
       type: "button",
       id: "wildcard-btn",
@@ -638,9 +640,9 @@ export function createListsView(app) {
               h("ul", { class: "wildcard-cards" }, cost.cards.map((c) => h("li", { text: `${c.name}: ${c.copies} ${c.rarity}` }))))
             : null,
           cost.notOnArena.length
-            ? message("warn", `Not on MTG Arena, so not counted: ${cost.notOnArena.map((c) => c.name).join(", ")}.`)
+            ? h("p", { class: "msg msg-warn wildcard-missing", text: `Can't be crafted on MTG Arena, so not counted: ${cost.notOnArena.map((c) => c.name).join(", ")}.` })
             : null,
-          h("p", { class: "hint", text: "Counts every copy, because owned cards aren't tracked yet. Basic lands are free." }),
+          h("p", { class: "hint", text: "Counts every copy, because owned cards aren't tracked yet. Plains, Island, Swamp, Mountain, and Forest are free." }),
         ]
         : h("p", { class: "hint", text: "Looks up every MTG Arena printing of these cards, because Arena charges the wildcard of the lowest rarity a card has had." }),
       state?.status === "error" ? message("error", state.error) : null,
@@ -660,7 +662,11 @@ export function createListsView(app) {
       // The deck can change while the requests run. The cost then belongs to
       // the old deck, so the button asks again.
       const latest = app.lists.find((l) => l.id === listId);
-      if (!latest || costKey(latest) !== key) {
+      if (!latest) {
+        wildcardsByList.delete(listId);
+        return;
+      }
+      if (costKey(latest) !== key) {
         wildcardsByList.delete(listId);
         announce("The deck changed during the check. Check the wildcard cost again.");
         return;

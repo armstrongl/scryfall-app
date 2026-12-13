@@ -452,8 +452,8 @@ export const DOC_PAGES = [
         blocks: [
           { p: `On ${link("MTG Arena", ARENA)}, you craft a card with a wildcard of its rarity. **Check wildcard cost** in **Deck stats** counts the mythic, rare, uncommon, and common wildcards you need to build the deck.` },
           { p: `Since May 2025, a card costs the wildcard of the lowest rarity it has ever had on Arena, whichever printing you craft (${link("Wizards of the Coast announcement", ARENA_REPRINTS)}). A rare that was reprinted as an uncommon costs an uncommon wildcard. So the check looks up every Arena printing of the deck's cards on Scryfall, and the rarity saved with the list can differ from the result.` },
-          { p: "The count covers the cards that play: the main deck and sideboard in Standard, or the commander and main deck in Brawl. **Maybe** stays out, and basic lands are free. The app doesn't know which cards you own yet, so it counts every copy." },
-          { p: "A card with no Arena printing can't be crafted. The check lists it apart and leaves it out of the count. A change to the deck clears the result, so select **Check wildcard cost** again." },
+          { p: "The count covers the cards that play: the main deck and sideboard in Standard, or the commander and main deck in Brawl. **Maybe** stays out. Plains, Island, Swamp, Mountain, and Forest are free on Arena. Snow-covered basic lands and Wastes are cards to collect, so they count. The app doesn't know which cards you own yet, so it counts every copy." },
+          { p: "A card with no Arena printing that a wildcard crafts can't be crafted. The check lists it apart and leaves it out of the count. A change to the deck clears the result, so select **Check wildcard cost** again." },
         ],
       },
       {

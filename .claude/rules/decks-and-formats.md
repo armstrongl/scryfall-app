@@ -56,7 +56,7 @@ Decks are lists with `kind: "deck"` and a format in `DECK_FORMATS` (`src/config.
 
 - [Issue #16](https://github.com/armstrongl/scryfall-app/issues/16). Since May 2025 a card costs the wildcard of the lowest rarity it has ever had on MTG Arena, for any printing ([Wizards of the Coast](https://magic.wizards.com/en/news/mtg-arena/upcoming-improvements-to-reprints)). A snapshot keeps one printing's `rarity`, so it can't answer this. `src/wildcards.js` builds `game:arena (oracleid:… or …)` searches with `unique=prints`, 20 cards to a search, and takes the lowest of mythic, rare, uncommon, and common. `special` and `bonus` don't count.
 - The searches go through `searchAll()` in the client queue, only when the person selects **Check wildcard cost**, never on load or on a deck change.
-- Counted sections: main and sideboard in Standard, commander and main in Brawl and Standard Brawl. **Maybe** never counts. Basic lands are free. Copies add up by `cardKey()`.
+- Counted sections: main and sideboard in Standard, commander and main in Brawl and Standard Brawl. **Maybe** never counts. Only the five regular basics are free (`FREE_BASICS`). Snow-covered basics and Wastes go through the lookup. Copies add up by `cardKey()`.
 - A result belongs to `costKey()` of the deck it was checked for. A changed deck shows the button again.
 - Every copy counts until owned cards exist ([issue #15](https://github.com/armstrongl/scryfall-app/issues/15)).
 

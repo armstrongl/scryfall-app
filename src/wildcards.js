@@ -13,6 +13,13 @@ import { isBrawlFormat } from "./lists.js";
 /** The rarities a wildcard can craft, from the most to the least valuable. */
 export const WILDCARD_RARITIES = ["mythic", "rare", "uncommon", "common"];
 
+/**
+ * The basic lands that MTG Arena gives without limit. Snow-covered basics and
+ * Wastes are basic lands too, but Arena treats them as cards to collect, so
+ * they go through the lookup like any other card.
+ */
+export const FREE_BASICS = new Set(["Plains", "Island", "Swamp", "Mountain", "Forest"]);
+
 /** Oracle IDs per search, which keeps each query short. */
 export const PRINTINGS_BATCH_SIZE = 20;
 
@@ -26,10 +33,10 @@ export function wildcardSections(format) {
   return isBrawlFormat(format) ? ["commander", "main"] : ["main", "sideboard"];
 }
 
-/** The entries that cost wildcards: counted sections, without basic lands. */
+/** The entries that cost wildcards: counted sections, without the free basic lands. */
 function costEntries(list) {
   const sections = wildcardSections(list.format);
-  return list.entries.filter((e) => sections.includes(e.section) && !e.card.isBasicLand);
+  return list.entries.filter((e) => sections.includes(e.section) && !(e.card.isBasicLand && FREE_BASICS.has(e.card.name)));
 }
 
 /**

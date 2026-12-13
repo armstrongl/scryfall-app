@@ -268,6 +268,20 @@ export function createClient(options = {}) {
     return request(`/cards/random${qs}`, { signal });
   }
 
+  /**
+   * @param {string} q
+   * @param {{unique?: string, order?: string, dir?: string, page?: number}} [params]
+   * @param {AbortSignal} [signal]
+   */
+  function search(q, params = {}, signal) {
+    const sp = new URLSearchParams({ q });
+    if (params.unique) sp.set("unique", params.unique);
+    if (params.order) sp.set("order", params.order);
+    if (params.dir && params.dir !== "auto") sp.set("dir", params.dir);
+    if (params.page) sp.set("page", String(params.page));
+    return request(`/cards/search?${sp.toString()}`, { signal });
+  }
+
   return {
     request,
     setsBody,
@@ -311,18 +325,28 @@ export function createClient(options = {}) {
       return queue.length;
     },
     random,
+    search,
     /**
+     * Every page of a search, one request per page through the queue. A
+     * search that finds no cards gives an empty list.
      * @param {string} q
-     * @param {{unique?: string, order?: string, dir?: string, page?: number}} [params]
+     * @param {{unique?: string, order?: string, dir?: string}} [params]
      * @param {AbortSignal} [signal]
+     * @returns {Promise<any[]>}
      */
-    search(q, params = {}, signal) {
-      const sp = new URLSearchParams({ q });
-      if (params.unique) sp.set("unique", params.unique);
-      if (params.order) sp.set("order", params.order);
-      if (params.dir && params.dir !== "auto") sp.set("dir", params.dir);
-      if (params.page) sp.set("page", String(params.page));
-      return request(`/cards/search?${sp.toString()}`, { signal });
+    async searchAll(q, params = {}, signal) {
+      const out = [];
+      for (let page = 1; ; page++) {
+        let res;
+        try {
+          res = await search(q, { ...params, page: page > 1 ? page : undefined }, signal);
+        } catch (e) {
+          if (e?.kind === "notFound" && page === 1) return out;
+          throw e;
+        }
+        out.push(...(res.data ?? []));
+        if (res.has_more !== true) return out;
+      }
     },
     /**
      * Official rulings for a card.

@@ -58,6 +58,7 @@ export const TIPS = {
   deckAddsTo: "The deck section that + adds to and − removes from. The count on each card is for this section.",
   deckStop: "Ends deck mode. The deck and your filters stay as they are.",
   openList: "Opens every card in this list on the Scryfall website, in a new tab.",
+  wildcardCost: "Counts the wildcards you need to craft every card in the deck on MTG Arena. Each card costs a wildcard of the lowest rarity it has had on Arena.",
   sampleHand: "Draws a random opening hand from the main deck, so you can try mulligans and see the odds of a good start.",
   buyList: "Shows the cards to buy, with an estimated total, and opens them in TCGplayer or Card Kingdom with the list filled in.",
   duplicateList: "Makes a new list with the same cards, kind, and format. Changes to the copy don't change this list.",
@@ -87,6 +88,7 @@ const ARENA_DECK_NAMES = `${WIZARDS}/news/mtg-arena/mtg-arena-announcements-febr
 const RULES = `${WIZARDS}/rules`;
 const BANNED = `${WIZARDS}/banned-restricted-list`;
 const BRACKETS = `${WIZARDS}/formats/commander#brackets`;
+const ARENA_REPRINTS = `${WIZARDS}/news/mtg-arena/upcoming-improvements-to-reprints`;
 const GAME_CHANGERS = `${WIZARDS}/formats/commander#gamechangers`;
 const MTGO = "https://www.mtgo.com";
 const SYNTAX = `${SCRYFALL_SITE}/docs/syntax`;
@@ -443,6 +445,15 @@ export const DOC_PAGES = [
           },
           { p: "Legality comes from the card data saved with the list. To get current data, select **More**, then **Refresh card data**." },
           { p: `**Deck stats** shows the ${wiki("mana curve", "Mana curve")}, the colored mana symbols, and the card types.` },
+        ],
+      },
+      {
+        heading: "Check the wildcard cost",
+        blocks: [
+          { p: `On ${link("MTG Arena", ARENA)}, you craft a card with a wildcard of its rarity. **Check wildcard cost** in **Deck stats** counts the mythic, rare, uncommon, and common wildcards you need to build the deck.` },
+          { p: `Since May 2025, a card costs the wildcard of the lowest rarity it has ever had on Arena, whichever printing you craft (${link("Wizards of the Coast announcement", ARENA_REPRINTS)}). A rare that was reprinted as an uncommon costs an uncommon wildcard. So the check looks up every Arena printing of the deck's cards on Scryfall, and the rarity saved with the list can differ from the result.` },
+          { p: "The count covers the cards that play: the main deck and sideboard in Standard, or the commander and main deck in Brawl. **Maybe** stays out. Plains, Island, Swamp, Mountain, and Forest are free on Arena. Snow-covered basic lands and Wastes are cards to collect, so they count. The app doesn't know which cards you own yet, so it counts every copy." },
+          { p: "A card with no Arena printing that a wildcard crafts can't be crafted. The check lists it apart and leaves it out of the count. A change to the deck clears the result, so select **Check wildcard cost** again." },
         ],
       },
       {

@@ -971,3 +971,31 @@ A screen reader heard each Browse load more than once. The Browse status line wa
 - No text from the Arena **Export** button with an **About** block is in the tests yet.
 - A list with only **Maybe** cards still shows **Export for Arena**, and the text has a name and an empty **Deck** block.
 - A collection with copies in more than one section can export more copies of a card than a deck allows. MTG Arena decides what to do with them.
+
+# Wildcard cost for MTG Arena (13 December 2026)
+
+**Deck stats** now has **Check wildcard cost**. It counts the mythic, rare, uncommon, and common wildcards needed to build the deck on MTG Arena. [Issue #16](https://github.com/armstrongl/scryfall-app/issues/16).
+
+## What changed
+
+- New pure module `src/wildcards.js`: the counted sections, the Arena printings searches, the lowest rarity of each card, the cost, the summary, and a key for stale results.
+- `searchAll()` in `src/scryfall.js` follows every page of a search through the queue. No match is an empty list.
+- `src/ui/lists-view.js` shows the button, the summary, the cards by wildcard, and the cards with no Arena printing.
+
+## Decisions
+
+- **The lowest rarity on Arena, looked up.** Since May 2025 a card costs the wildcard of the lowest rarity it has ever had on Arena ([Wizards of the Coast](https://magic.wizards.com/en/news/mtg-arena/upcoming-improvements-to-reprints)). The saved rarity is one printing's, so a rare that was reprinted as an uncommon would count wrong. The other options were the saved rarity with no requests, or both. The lookup was chosen.
+- **Only on request.** The searches run when the button is pressed, not when a deck opens, so a deck that is only read sends no requests.
+- **Every copy counts.** Owned cards aren't tracked yet ([issue #15](https://github.com/armstrongl/scryfall-app/issues/15)). Plains, Island, Swamp, Mountain, and Forest are free, and **Maybe** stays out. Snow-covered basics and Wastes count, because Arena treats them as cards to collect. No Wizards of the Coast page for this was found, so a test on a real Arena account would settle it.
+- **Cards that can't be crafted** are listed apart and left out of the count, because they can't be crafted.
+
+## Tests
+
+- Written first and seen failing: `tests/wildcards.test.js` (the module didn't exist) and the `searchAll()` test in `tests/scryfall.test.js`.
+- Two tests wait for real fixtures: `card-multi-rarity.json` and `search-arena-printings.json`. `scripts/fetch-fixtures.sh` has the lines that fetch them. Scryfall couldn't be reached where this change was made, so the two tests fail until the fixtures are added.
+- Written first, not run yet because this change was made without Chrome: `wildcardCost()` in `scripts/check-ui.mjs`. It checks the button, one search for the printings, the summary, the spoken result, focus, and that a Brawl change clears the result.
+
+## Known problems
+
+- The count has no way to subtract cards you own, until issue #15.
+- The browser checks were not run for this change.

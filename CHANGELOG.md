@@ -7,6 +7,16 @@ Sections:
 - **Added**, **Changed**, **Fixed**, and **Removed** cover what someone using the app sees.
 - **Project** covers changes for people and agents who work on the code: tests, scripts, and agent instructions.
 
+## 13 December 2026
+
+### Added
+
+- **Deck stats** has **Check wildcard cost**, which counts the mythic, rare, uncommon, and common wildcards needed to build the deck on MTG Arena. Each card costs the wildcard of the lowest rarity it has had on Arena, so a rare reprinted as an uncommon costs an uncommon. ([#97](https://github.com/armstrongl/scryfall-app/pull/97))
+
+### Project
+
+- Unit tests in `tests/wildcards.test.js`, a test for `searchAll()` in `tests/scryfall.test.js`, and browser checks for the wildcard cost in `scripts/check-ui.mjs`. ([#97](https://github.com/armstrongl/scryfall-app/pull/97))
+
 ## 10 December 2026
 
 ### Changed

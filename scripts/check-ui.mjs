@@ -926,6 +926,7 @@ async function lists(b, check) {
   await ev(setValue("#kind-select", "deck", "change"));
   await sleep(500);
   check("deck stats show for a deck", await ev(`!!document.querySelector(".deck-stats .curve")`));
+  await wildcardCost(b, check);
   await sampleHand(b, check);
   await ev(setValue("#format-select", "brawl", "change"));
   await sleep(500);
@@ -940,6 +941,8 @@ async function lists(b, check) {
   await ev(clickText("#view-lists section[aria-labelledby=hand-title] button", "Close"));
   await sleep(200);
   check("Brawl checks replace Standard checks", /Brawl deck checks/.test(await ev(`document.querySelector("#checks-title")?.textContent ?? ""`)));
+  check("a new format makes the checked wildcard cost stale, so the button asks again", await ev(`document.getElementById("wildcard-btn")?.textContent.trim() === "Check wildcard cost" && !document.querySelector(".wildcard-summary")`),
+    await ev(`document.getElementById("wildcard-btn")?.textContent + " | " + document.querySelector(".wildcard-summary")?.textContent`));
   check("deck checks link to their help page", await ev(`!!document.querySelector("#view-lists a[href='#help/lists-and-decks']")`));
   await tooltipsIn(b, "#view-lists", "Lists", check);
   // A ? tooltip that's open when the view re-renders must not swallow the next Escape.
@@ -989,6 +992,35 @@ async function lists(b, check) {
   check("Dismiss moves focus to the list heading", await ev(`document.activeElement?.id === "lists-title"`), await ev(FOCUS));
   check("no toast or bar floats over the page", await ev(`[...document.querySelectorAll("body *")].every((n) => !["fixed", "sticky"].includes(getComputedStyle(n).position) || n.closest("dialog") || n.id === "inspector" || n.classList.contains("skip"))`),
     await ev(`[...document.querySelectorAll("body *")].filter((n) => ["fixed", "sticky"].includes(getComputedStyle(n).position)).map((n) => n.tagName + "." + n.className).join(", ")`));
+}
+
+/**
+ * The MTG Arena wildcard cost in Deck stats (issue #16): one press looks up
+ * every Arena printing of the deck's cards through the queue, and the cost
+ * counts each card at its lowest rarity. The deck is the one card in the UI
+ * check list.
+ */
+async function wildcardCost(b, check) {
+  const { ev, until } = b;
+  const BTN = `document.getElementById("wildcard-btn")`;
+  check("Deck stats has a Check wildcard cost button", await ev(`${BTN}?.textContent.trim() === "Check wildcard cost" && !!${BTN}.closest(".deck-stats")`),
+    await ev(`${BTN}?.textContent`));
+  await ev(`(() => { const x = ${BTN}; x.focus(); x.click(); x.click(); })()`);
+  const SUMMARY = /^Wildcards needed to build this deck on MTG Arena: \d+ mythic, \d+ rare, \d+ uncommon, and \d+ common wildcards\.$/;
+  const done = await until(`!!document.querySelector(".wildcard-summary")`, 60000);
+  const summary = await ev(`document.querySelector(".wildcard-summary")?.textContent ?? ""`);
+  check("the cost shows the wildcards by rarity", done && SUMMARY.test(summary), summary);
+  check("the cost names the deck's card and its rarity, or says it isn't on MTG Arena", await ev(`(() => {
+    const items = [...document.querySelectorAll(".wildcard-cards li")].map((li) => li.textContent);
+    const missing = document.querySelector(".wildcard-missing")?.textContent ?? "";
+    return items.length + (missing ? 1 : 0) === 1 && (items.every((t) => /: 1 (mythic|rare|uncommon|common)$/.test(t)));
+  })()`), await ev(`document.querySelector(".deck-stats")?.textContent`));
+  const sent = await ev(`performance.getEntriesByType("resource").map((r) => r.name).filter((u) => u.includes("/cards/search") && u.includes("unique=prints"))`);
+  check("two quick presses send one lookup, with every Arena printing", sent.length === 1 && /game%3Aarena[+%20]+%28oracleid%3A/.test(sent[0]), sent.join(" "));
+  check("the cost is announced", await until(`/^Wildcards needed/.test(document.getElementById("live")?.textContent ?? "")`, 2000), await ev(`document.getElementById("live")?.textContent`));
+  check("focus stays on the wildcard button", await ev(`document.activeElement?.id === "wildcard-btn"`), await ev(FOCUS));
+  check("the button now offers to check again", await ev(`${BTN}?.textContent.trim() === "Check again"`), await ev(`${BTN}?.textContent`));
+  check("Deck stats has no horizontal scroll", await ev(`(() => { const p = document.querySelector(".deck-stats"); return p.scrollWidth <= p.clientWidth + 1; })()`));
 }
 
 /**

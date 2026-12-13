@@ -57,6 +57,13 @@ get sets.json "/sets"
 # legal in Standard on Arena. random-404.json is the answer for a set with none.
 get random-standard-set.json "/cards/random?q=e%3Atrk%20f%3Astandard%20game%3Aarena%20not%3Areprint"
 
+# Added for the wildcard cost (issue #16): a rare that MTG Arena reprinted as
+# an uncommon, then every Arena printing of it and of Llanowar Elves, by the
+# query arenaPrintingsQueries() in src/wildcards.js builds.
+get card-multi-rarity.json "/cards/named?exact=Goreclaw%2C%20Terror%20of%20Qal%20Sisma"
+PRINTS_Q=$(node -e 'const ids = ["./card-multi-rarity.json", "./card-normal.json"].map((f) => require(f).oracle_id); console.log(encodeURIComponent(`game:arena (${ids.map((id) => `oracleid:${id}`).join(" or ")})`))')
+get search-arena-printings.json "/cards/search?q=$PRINTS_Q&unique=prints"
+
 # Added for GitHub sync: real responses from the GitHub REST API, from a
 # public repository and with no token (and one with a token that is not
 # valid). These requests send curl's default User-Agent.

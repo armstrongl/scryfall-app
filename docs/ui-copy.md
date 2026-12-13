@@ -61,6 +61,7 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | `TIPS.deckAddsTo` | `src/ui/deck-bar.js` | The deck section that + adds to and − removes from. The count on each card is for this section. |
 | `TIPS.deckStop` | `src/ui/deck-bar.js` | Ends deck mode. The deck and your filters stay as they are. |
 | `TIPS.openList` | `src/ui/lists-view.js` | Opens every card in this list on the Scryfall website, in a new tab. |
+| `TIPS.wildcardCost` | `src/ui/lists-view.js` | Counts the wildcards you need to craft every card in the deck on MTG Arena. Each card costs a wildcard of the lowest rarity it has had on Arena. |
 | `TIPS.sampleHand` | `src/ui/lists-view.js` | Draws a random opening hand from the main deck, so you can try mulligans and see the odds of a good start. |
 | `TIPS.buyList` | `src/ui/lists-view.js` | Shows the cards to buy, with an estimated total, and opens them in TCGplayer or Card Kingdom with the list filled in. |
 | `TIPS.duplicateList` | `src/ui/lists-view.js` | Makes a new list with the same cards, kind, and format. Changes to the copy don't change this list. |
@@ -80,7 +81,7 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | Card details | `#help/card-details` | Rules text, keywords, rulings, legality, and prices. | 19 |
 | Explore | `#help/explore` | Synergies, similar cards, counters, and combos for any card. | 7 |
 | Combos | `#help/combos` | Find card combos on Commander Spellbook, and learn what bracket tags mean. | 16 |
-| Lists and decks | `#help/lists-and-decks` | Save cards, check decks, draw sample hands, import and export decks for MTG Arena, and buy cards. | 23 |
+| Lists and decks | `#help/lists-and-decks` | Save cards, check decks, draw sample hands, import and export decks for MTG Arena, and buy cards. | 25 |
 | Nerd mode | `#help/nerd-mode` | More details on every card. | 2 |
 | Your data | `#help/your-data` | Where your lists are stored, and how to back them up. | 10 |
 | Sync with GitHub | `#help/sync` | Keep your lists on every device, in a private GitHub repository. | 5 |
@@ -757,6 +758,18 @@ This index lists the text the app shows or announces from `index.html`, `src/mai
 | text | Colors (mana symbols) |
 | text | No colored mana symbols. |
 | text | Types |
+| text | Checking… |
+| text | Check again |
+| text | Check wildcard cost |
+| text | Wildcard cost |
+| text | Wildcards needed to build this deck on MTG Arena: {…}. |
+| text | Cards by wildcard |
+| message | Not on MTG Arena, so not counted: {…}. |
+| text | Counts every copy, because owned cards aren't tracked yet. Basic lands are free. |
+| text | Looks up every MTG Arena printing of these cards, because Arena charges the wildcard of the lowest rarity a card has had. |
+| announce | Checking the wildcard cost. |
+| announce | The deck changed during the check. Check the wildcard cost again. |
+| announce | Wildcards needed to build this deck on MTG Arena: {…}. |
 | announce | Refreshing card data. |
 | text | Refreshed {…}. {…} not found on Scryfall. They keep their old data. |
 | text | Refreshed {…}. |

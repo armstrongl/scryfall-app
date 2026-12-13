@@ -13,6 +13,7 @@ import { FIND_MY_COMBOS_URL, listCombos } from "../combos.js";
 import { scryfallListUrls } from "../links.js";
 import { BUY_SECTIONS, buyList, buyText, cardKingdomUrls, formatUsd, tcgplayerUrls } from "../buy.js";
 import { deckStats } from "../stats.js";
+import { arenaPrintingsQueries, costKey, lowestArenaRarities, wildcardCost, wildcardSummary } from "../wildcards.js";
 import { canDraw, canMulligan, drawCard, libraryOf, mulligan, newHand, openingOdds, putOnBottom } from "../hand.js";
 import { errorMessage } from "../scryfall.js";
 import { cardMedia, glowClass, manaCost } from "./card-view.js";
@@ -40,6 +41,13 @@ export function createListsView(app) {
   /** The Import deck panel. It is kept while open, so a re-render keeps what was typed. */
   let importPanel = null;
   let importOpen = false;
+  /**
+   * The checked wildcard cost of each deck, by list ID. Session only. A cost
+   * belongs to the costKey() it was checked for, so a change to the deck
+   * shows the button again.
+   * @type {Map<string, {key: string, status: "busy"|"done"|"error", cost?: ReturnType<typeof wildcardCost>, error?: string}>}
+   */
+  const wildcardsByList = new Map();
 
   function reminder() {
     return needsBackupReminder(app.settings, Date.now(), BACKUP_REMINDER_DAYS)
@@ -602,7 +610,71 @@ export function createListsView(app) {
               h("li", {}, h("span", { class: `pip pip-${c.toLowerCase()}`, "aria-hidden": "true", text: c }), ` ${s.pips[c]} (${Math.round((s.pips[c] / pipTotal) * 100)}%)`)))),
         h("div", {},
           h("h3", { text: "Types" }),
-          h("ul", { class: "type-list" }, Object.entries(s.types).filter(([, n]) => n).map(([t, n]) => h("li", { text: `${TYPE_LABELS[t]}: ${n}` }))))));
+          h("ul", { class: "type-list" }, Object.entries(s.types).filter(([, n]) => n).map(([t, n]) => h("li", { text: `${TYPE_LABELS[t]}: ${n}` }))))),
+      wildcardPart(list));
+  }
+
+  /** The MTG Arena wildcard cost: a button that checks it, then the result. */
+  function wildcardPart(list) {
+    const stored = wildcardsByList.get(list.id);
+    const state = stored && stored.key === costKey(list) ? stored : null;
+    const busy = state?.status === "busy";
+    const btn = h("button", {
+      type: "button",
+      id: "wildcard-btn",
+      text: busy ? "Checking…" : state?.status === "done" ? "Check again" : "Check wildcard cost",
+      "aria-disabled": busy ? "true" : null,
+      onclick: () => checkWildcards(list.id),
+    });
+    const cost = state?.status === "done" ? state.cost : null;
+    return h("div", { class: "wildcard-cost" },
+      h("h3", { text: "Wildcard cost" }),
+      cost
+        ? [
+          h("p", { class: "wildcard-summary", text: `Wildcards needed to build this deck on MTG Arena: ${wildcardSummary(cost.counts)}.` }),
+          cost.cards.length
+            ? h("details", {},
+              h("summary", { text: "Cards by wildcard" }),
+              h("ul", { class: "wildcard-cards" }, cost.cards.map((c) => h("li", { text: `${c.name}: ${c.copies} ${c.rarity}` }))))
+            : null,
+          cost.notOnArena.length
+            ? message("warn", `Not on MTG Arena, so not counted: ${cost.notOnArena.map((c) => c.name).join(", ")}.`)
+            : null,
+          h("p", { class: "hint", text: "Counts every copy, because owned cards aren't tracked yet. Basic lands are free." }),
+        ]
+        : h("p", { class: "hint", text: "Looks up every MTG Arena printing of these cards, because Arena charges the wildcard of the lowest rarity a card has had." }),
+      state?.status === "error" ? message("error", state.error) : null,
+      h("p", {}, withTip(btn, TIPS.wildcardCost)));
+  }
+
+  async function checkWildcards(listId) {
+    const list = app.lists.find((l) => l.id === listId);
+    if (!list || wildcardsByList.get(listId)?.status === "busy") return;
+    const key = costKey(list);
+    wildcardsByList.set(listId, { key, status: "busy" });
+    render();
+    announce("Checking the wildcard cost.");
+    try {
+      const prints = [];
+      for (const q of arenaPrintingsQueries(list)) prints.push(...await app.client.searchAll(q, { unique: "prints" }));
+      // The deck can change while the requests run. The cost then belongs to
+      // the old deck, so the button asks again.
+      const latest = app.lists.find((l) => l.id === listId);
+      if (!latest || costKey(latest) !== key) {
+        wildcardsByList.delete(listId);
+        announce("The deck changed during the check. Check the wildcard cost again.");
+        return;
+      }
+      const cost = wildcardCost(latest, lowestArenaRarities(prints));
+      wildcardsByList.set(listId, { key, status: "done", cost });
+      announce(`Wildcards needed to build this deck on MTG Arena: ${wildcardSummary(cost.counts)}.`);
+    } catch (e) {
+      const text = errorMessage(e);
+      wildcardsByList.set(listId, { key, status: "error", error: text });
+      announce(text);
+    } finally {
+      render();
+    }
   }
 
   const refreshNotes = new Map();

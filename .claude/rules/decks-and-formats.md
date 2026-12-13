@@ -52,8 +52,16 @@ Decks are lists with `kind: "deck"` and a format in `DECK_FORMATS` (`src/config.
 - The library is the **Main deck** section only. The commander starts in the command zone, and the sideboard and **Maybe** aren't part of the deck in a game.
 - Lands count by the front face, through `primaryType()` in `src/stats.js`, the same as **Deck stats**.
 
+## Wildcard cost
+
+- [Issue #16](https://github.com/armstrongl/scryfall-app/issues/16). Since May 2025 a card costs the wildcard of the lowest rarity it has ever had on MTG Arena, for any printing ([Wizards of the Coast](https://magic.wizards.com/en/news/mtg-arena/upcoming-improvements-to-reprints)). A snapshot keeps one printing's `rarity`, so it can't answer this. `src/wildcards.js` builds `game:arena (oracleid:… or …)` searches with `unique=prints`, 20 cards to a search, and takes the lowest of mythic, rare, uncommon, and common. `special` and `bonus` don't count.
+- The searches go through `searchAll()` in the client queue, only when the person selects **Check wildcard cost**, never on load or on a deck change.
+- Counted sections: main and sideboard in Standard, commander and main in Brawl and Standard Brawl. **Maybe** never counts. Basic lands are free. Copies add up by `cardKey()`.
+- A result belongs to `costKey()` of the deck it was checked for. A changed deck shows the button again.
+- Every copy counts until owned cards exist ([issue #15](https://github.com/armstrongl/scryfall-app/issues/15)).
+
 ## Tests
 
 - Unit tests go in `tests/deck-rules.test.js`, `tests/deck-mode.test.js`, `tests/deck-import.test.js`, `tests/hand.test.js`, and `tests/lists.test.js`, with real fixtures. Hands take a seeded random function, and the expected odds were computed outside the app.
 - The import tests use a stand-in for `/cards/collection` that answers from real fixtures. A test checks it against each recorded response. Add a fixture through `scripts/fetch-fixtures.sh` when a new case needs one. [Issue #59](https://github.com/armstrongl/scryfall-app/issues/59) is to add real text from deck sites.
-- Sample hands and deck checks read snapshots only and send no Scryfall requests.
+- Sample hands and deck checks read snapshots only and send no Scryfall requests. The wildcard cost is the one deck feature that sends them. Its tests are in `tests/wildcards.test.js`, with `card-multi-rarity.json` (Goreclaw, Terror of Qal Sisma, a rare reprinted as an uncommon) and `search-arena-printings.json`.

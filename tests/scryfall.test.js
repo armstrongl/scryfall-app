@@ -237,3 +237,24 @@ test("setsBody() asks again after a failure", async () => {
   assert.ok((await client.setsBody()).data.length > 0);
   assert.equal(fetchImpl.calls.length, 2);
 });
+
+test("searchAll() follows every page through the queue, and no match is an empty list", async () => {
+  const clock = virtualClock();
+  const pages = [fixture("search-page"), fixture("search-list")];
+  const fetchImpl = fakeFetch(clock, (n) => response(200, pages[n - 1]));
+  const client = createClient({ fetchImpl, clock });
+  const cards = await client.searchAll("game:arena oracleid:x", { unique: "prints" });
+  assert.equal(pages[0].has_more, true);
+  assert.equal(pages[1].has_more, false);
+  assert.equal(fetchImpl.calls.length, 2);
+  assert.equal(fetchImpl.calls[0].url, `${API_BASE}/cards/search?q=game%3Aarena+oracleid%3Ax&unique=prints`);
+  assert.equal(fetchImpl.calls[1].url, `${API_BASE}/cards/search?q=game%3Aarena+oracleid%3Ax&unique=prints&page=2`);
+  assert.ok(fetchImpl.calls[1].at - fetchImpl.calls[0].at >= 500);
+  assert.equal(cards.length, pages[0].data.length + pages[1].data.length);
+
+  const none = createClient({ clock, fetchImpl: fakeFetch(clock, () => response(404, fixture("search-404"))) });
+  assert.deepEqual(await none.searchAll("game:arena oracleid:x", { unique: "prints" }), []);
+
+  const bad = createClient({ clock, fetchImpl: fakeFetch(clock, () => response(400, fixture("search-bad-request"))) });
+  await assert.rejects(bad.searchAll("c=q"), (e) => e.kind === "badRequest");
+});
